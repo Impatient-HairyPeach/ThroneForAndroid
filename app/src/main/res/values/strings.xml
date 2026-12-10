@@ -2877,8 +2877,10 @@
     <!-- Auto selector: priority tiers, failback and passive scoring -->
     <string name="autosel_strategy">Choose</string>
     <string name="autosel_strategy_latency">Fastest</string>
+    <string name="autosel_strategy_stable">Most stable (Least Load)</string>
     <string name="autosel_strategy_priority">In priority order</string>
     <string name="autosel_strategy_latency_tip">Fastest: always use the best measured profile out of all of them.</string>
+    <string name="autosel_strategy_stable_tip">Most stable (Least Load): enables passive real-connection scoring, higher switch tolerance, and keeps existing connections uninterrupted.</string>
     <string name="autosel_strategy_priority_tip">In priority order: try the tiers below from the top. The selector stays on the highest tier that has a working profile, and moves back up once a higher tier works again.</string>
     <string name="autosel_tier_add">Add tier</string>
     <string name="autosel_tiers_hint">A profile belongs to the first tier it matches, and profiles that match none come last. The selector uses the highest tier that has a working profile and, inside it, the best measured one.</string>

@@ -54,7 +54,7 @@ class AutoSelector : Outbound("autoselector") {
     /** "rotate" or "connection". */
     @JvmField var balanceMode: String = "rotate"
 
-    /** "latency" or "priority". */
+    /** "latency", "stable", or "priority". */
     @JvmField var strategy: String = STRATEGY_LATENCY
 
     /** A member takes the first tier it matches; members matching none form an implicit last tier. */
@@ -100,6 +100,8 @@ class AutoSelector : Outbound("autoselector") {
     }
 
     val prioritized: Boolean get() = strategy == STRATEGY_PRIORITY
+
+    val stable: Boolean get() = strategy == STRATEGY_STABLE
 
     /** SelectorDrawsOnlyFrom (AutoSelectorPlan.cpp): every tracked group is [gid], so the members are tested behind its front proxy too. */
     fun drawsOnlyFrom(gid: Long): Boolean = gids.isNotEmpty() && gids.all { it == gid }
@@ -233,7 +235,7 @@ class AutoSelector : Outbound("autoselector") {
         if (toleranceMs < MIN_TOLERANCE_MS) toleranceMs = MIN_TOLERANCE_MS
         if (maxRTTms < 0) maxRTTms = 0
         if (balanceMode != "connection") balanceMode = "rotate"
-        if (strategy != STRATEGY_PRIORITY) strategy = STRATEGY_LATENCY
+        if (strategy != STRATEGY_PRIORITY && strategy != STRATEGY_STABLE) strategy = STRATEGY_LATENCY
         if (tiers.any { it.gid < -1 }) tiers = tiers.mapTo(ArrayList()) { if (it.gid < -1) it.copy(gid = -1) else it }
     }
 
@@ -311,6 +313,7 @@ class AutoSelector : Outbound("autoselector") {
         const val DEFAULT_BUILD_LIMIT = 300
         const val DEFAULT_INTERVAL_SEC = 300
         const val DEFAULT_TOLERANCE_MS = 300
+        const val STABLE_MIN_TOLERANCE_MS = 500
         const val DEFAULT_EXPECTED = 3
         const val MIN_TOLERANCE_MS = 10
         const val MAX_BUILD_LIMIT = 500
@@ -327,6 +330,7 @@ class AutoSelector : Outbound("autoselector") {
         const val CLOSE_MARGIN = 5
         const val MAX_HISTORY_ENTRIES = 2000
         const val STRATEGY_LATENCY = "latency"
+        const val STRATEGY_STABLE = "stable"
         const val STRATEGY_PRIORITY = "priority"
 
         /** GroupsRepo lookup for [displayAddress]; the outbound layer has no database, so the app installs it. */

@@ -810,10 +810,12 @@
     </string-array>
     <string-array name="autosel_strategies" translatable="false">
         <item>@string/autosel_strategy_latency</item>
+        <item>@string/autosel_strategy_stable</item>
         <item>@string/autosel_strategy_priority</item>
     </string-array>
     <string-array name="autosel_strategy_values" translatable="false">
         <item>latency</item>
+        <item>stable</item>
         <item>priority</item>
     </string-array>
 

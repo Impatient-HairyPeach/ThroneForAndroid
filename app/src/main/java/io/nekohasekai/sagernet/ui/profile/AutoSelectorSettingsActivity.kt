@@ -228,8 +228,11 @@ class AutoSelectorSettingsActivity : BindingSettingsActivity<AutoSelector>() {
         for (field in intFields) setupInt(field)
         findPreference<ListPreference>(KEY_STRATEGY)?.summaryProvider = Preference.SummaryProvider<ListPreference> {
             getString(
-                if (it.value == AutoSelector.STRATEGY_PRIORITY) R.string.autosel_strategy_priority_tip
-                else R.string.autosel_strategy_latency_tip
+                when (it.value) {
+                    AutoSelector.STRATEGY_PRIORITY -> R.string.autosel_strategy_priority_tip
+                    AutoSelector.STRATEGY_STABLE -> R.string.autosel_strategy_stable_tip
+                    else -> R.string.autosel_strategy_latency_tip
+                }
             )
         }
         findPreference<Preference>(KEY_TIERS)?.setOnPreferenceClickListener {

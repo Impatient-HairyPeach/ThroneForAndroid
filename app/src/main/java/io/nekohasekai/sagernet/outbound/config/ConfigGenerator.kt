@@ -104,7 +104,7 @@ class ConfigGenerator @JvmOverloads constructor(
         val landing = landingProxyId
         val front = frontProxyId
 
-        calculatePrerequisites(state, chains, reads, profile, route, landing, front, plan)
+        calculatePrerequisites(state, chains, reads, profile, route, landing, front, plan, routing)
         if (state.failed) return GeneratedConfig.failure(state.error)
 
         buildLogSection(state)
@@ -175,7 +175,7 @@ class ConfigGenerator @JvmOverloads constructor(
      */
     private fun calculatePrerequisites(
         state: BuildState, chains: ChainBuilder, reads: ProfileProvider, profile: Outbound, route: RouteProfile,
-        landingProxyId: Long, frontProxyId: Long, plan: AutoSelectorPlan?,
+        landingProxyId: Long, frontProxyId: Long, plan: AutoSelectorPlan?, routing: RoutingInput,
     ) {
         val pre = state.prerequisites
         val exitRefusal = ExitHop.error(settings)
@@ -201,13 +201,20 @@ class ConfigGenerator @JvmOverloads constructor(
                 state.error = "Outbounds used in routing profile cannot use an extra core or be a custom full config"
                 return
             }
-            // The editor no longer offers selectors, but older and imported rules may still name one.
-            if (needed.type == "autoselector") {
-                state.error = vtr(R.string.validation_route_outbound_selector)
-                return
-            }
             val hopIds = ArrayList<Long>()
-            if (needed.type == "chain") {
+            var routeSelector: AutoSelector? = null
+            var routeSelectorPlan: AutoSelectorPlan? = null
+            if (needed is AutoSelector) {
+                val selPlan = AutoSelectorPlanner(routing.selectors, clock).plan(id, needed)
+                if (selPlan.error.isNotEmpty()) {
+                    state.error = selPlan.error
+                    return
+                }
+                if (chains.proxyPathUsesXray(needed, selPlan.build)) state.proxyUsesXray = true
+                hopIds.add(id)
+                routeSelector = needed
+                routeSelectorPlan = selPlan
+            } else if (needed.type == "chain") {
                 val hops = TypeAccess.chainHops(needed)
                 if (hops.isEmpty()) {
                     state.error = "Chain outbound in routing profile is empty or corrupted"
@@ -236,7 +243,7 @@ class ConfigGenerator @JvmOverloads constructor(
             }
             // Wrapped in its own group's landing / front, as when the profile is started on its own (a1d1229c).
             val group = reads.groupOf(id)
-            if (group != null) {
+            if (group != null && routeSelector == null) {
                 if (needed.isXrayFullConfig() && (group.landingProxyId > 0 || group.frontProxyId > 0)) {
                     state.error = vtr(R.string.validation_route_outbound_xray_full_config_group)
                     return
@@ -255,7 +262,14 @@ class ConfigGenerator @JvmOverloads constructor(
             }
             pre.outboundMap[id] = hopTag(Tags.ROUTE_CHAIN_PREFIX, suffix)
             pre.routeOutboundGroups.add(
-                RouteOutboundGroup(hopIds, group?.let { ChainGroup(it.name, it.landingProxyId, it.frontProxyId) }, needed.isXrayFullConfig()),
+                RouteOutboundGroup(
+                    hopIds,
+                    group?.let { ChainGroup(it.name, it.landingProxyId, it.frontProxyId) },
+                    needed.isXrayFullConfig(),
+                    selector = routeSelector,
+                    selectorId = if (routeSelector != null) id else -1,
+                    selectorPlan = routeSelectorPlan,
+                ),
             )
             suffix += hopIds.size
         }
@@ -855,6 +869,16 @@ class ConfigGenerator @JvmOverloads constructor(
         val fullConfigPorts = state.ports.reserve(routeGroups.count { it.ownXrayInstance })
         var fullConfigPortIdx = 0
         for (routeGroup in routeGroups) {
+            if (routeGroup.selector != null && routeGroup.selectorPlan != null) {
+                val tag = hopTag(Tags.ROUTE_CHAIN_PREFIX, routeSuffix)
+                buildAutoSelectorGroup(
+                    state, chains, reads, routeGroup.selector, routeGroup.selectorId, routeGroup.selectorPlan,
+                    SelectorGroupRequest(groupTag = tag, memberPrefix = "$tag-pool", isAuxiliary = true),
+                )
+                if (state.failed) return
+                routeSuffix += routeGroup.hopIds.size
+                continue
+            }
             // missingHopError asks the started profile's group first, then the others, among them this outbound's own.
             val routeOrigin = routeGroup.group?.let { HopOrigin(origin.profile, origin.groups + it) } ?: origin
             val hopIds = routeGroup.hopIds
@@ -890,6 +914,8 @@ class ConfigGenerator @JvmOverloads constructor(
     /** SelectorGroupRequest (generate.cpp) without the traffic crediting, which the service derives from [AutoSelectorBuild]. */
     private class SelectorGroupRequest(
         val groupTag: String,
+        /** Prefix for member outbound chains so multiple auto-selectors never collide on member tags. */
+        val memberPrefix: String = Tags.POOL_CHAIN_PREFIX,
         /** Every member dials through this outbound; empty when they are dialed directly. */
         val upstreamTag: String = "",
         val upstreamResolvesViaDns: Boolean = false,
@@ -897,6 +923,8 @@ class ConfigGenerator @JvmOverloads constructor(
         val landsOnProxy: Boolean = false,
         /** The group whose landing (and, with an upstream, front) already wraps the whole selector. */
         val outerGid: Long = -1,
+        /** True for route-rule selectors so they do not overwrite the main proxy's status bar state. */
+        val isAuxiliary: Boolean = false,
     ) {
         /** Set when a member's outermost hop looks hostnames up via DNS rules. */
         var headsResolveViaDns = false
@@ -1037,7 +1065,7 @@ class ConfigGenerator @JvmOverloads constructor(
             val tag = chains.buildOutboundChain(
                 ChainRequest(
                     planned.hopIds,
-                    hopTag(Tags.POOL_CHAIN_PREFIX, idx),
+                    hopTag(request.memberPrefix, idx),
                     singToXrayPort = if (bridges.singToXray) bridgePorts[portIdx++] else -1,
                     xrayToSingPort = if (bridges.xrayToSing) bridgePorts[portIdx++] else -1,
                     xrayFullConfigPort = if (bridges.xrayFullConfig) bridgePorts[portIdx++] else -1,
@@ -1068,6 +1096,7 @@ class ConfigGenerator @JvmOverloads constructor(
             return
         }
 
+        val stable = selector.stable
         val group = jsonObjectOf(
             "type" to "auto-selector",
             "tag" to groupTag,
@@ -1078,10 +1107,10 @@ class ConfigGenerator @JvmOverloads constructor(
             "watch_interval" to "${selector.watchIntervalSec}s",
             "active_size" to selector.activeSize,
             "sampling" to AutoSelector.SAMPLING,
-            "tolerance" to selector.toleranceMs,
+            "tolerance" to if (stable) maxOf(selector.toleranceMs, AutoSelector.STABLE_MIN_TOLERANCE_MS) else selector.toleranceMs,
             "expected" to selector.expected,
             "dial_retries" to AutoSelector.DIAL_RETRIES,
-            "interrupt_exist_connections" to selector.interruptOnSwitch,
+            "interrupt_exist_connections" to if (stable) false else selector.interruptOnSwitch,
         )
         if (warm.isNotEmpty()) group["warm"] = warm
         if (pinnedTag.isNotEmpty()) group["pinned"] = pinnedTag
@@ -1090,7 +1119,7 @@ class ConfigGenerator @JvmOverloads constructor(
         val connectivityUrl = selector.connectivityURL.ifEmpty { settings.directTestUrl }
         if (connectivityUrl.isNotEmpty()) group["connectivity_url"] = connectivityUrl
         if (viaUpstream) group["upstream"] = request.upstreamTag
-        if (selector.balance) {
+        if (selector.balance && !stable) {
             group["balance"] = true
             group["balance_mode"] = selector.balanceMode
             group["balance_interval"] = "${AutoSelector.BALANCE_INTERVAL_SEC}s"
@@ -1101,20 +1130,22 @@ class ConfigGenerator @JvmOverloads constructor(
             group["failback_checks"] = AutoSelector.FAILBACK_CHECKS
             group["failback_delay"] = "${AutoSelector.FAILBACK_DELAY_SEC}s"
         }
-        if (selector.passive) {
+        if (selector.passive || stable) {
             group["passive"] = jsonObjectOf("enabled" to true, "site_memory" to "${AutoSelector.SITE_MEMORY_MINS}m")
         }
         state.outbounds.add(group)
-        state.autoSelector = AutoSelectorBuild(
-            groupTag = groupTag,
-            selectorId = selectorId,
-            members = members,
-            rejected = rejected,
-            intervalSec = selector.intervalSec,
-            landsOnProxy = request.landsOnProxy,
-            tierLabels = if (selector.prioritized) (0..selector.tiers.size).map(selector::tierLabel) else emptyList(),
-            upstream = viaUpstream,
-        )
+        if (!request.isAuxiliary) {
+            state.autoSelector = AutoSelectorBuild(
+                groupTag = groupTag,
+                selectorId = selectorId,
+                members = members,
+                rejected = rejected,
+                intervalSec = selector.intervalSec,
+                landsOnProxy = request.landsOnProxy,
+                tierLabels = if (selector.prioritized) (0..selector.tiers.size).map(selector::tierLabel) else emptyList(),
+                upstream = viaUpstream,
+            )
+        }
     }
 
     /**

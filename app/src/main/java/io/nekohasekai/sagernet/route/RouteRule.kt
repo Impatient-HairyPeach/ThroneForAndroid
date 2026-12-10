@@ -734,7 +734,7 @@ class RouteRule {
                 return ""
             }
             if (unroutable(ent)) return vtr(R.string.validation_route_outbound_unroutable, name)
-            if (ent.type == "autoselector") return vtr(R.string.validation_route_outbound_selector)
+            if (ent.type == "autoselector") return ""
             if (ent.type != "chain") return ""
             val hops = TypeAccess.chainHops(ent)
             if (hops.isEmpty()) return vtr(R.string.validation_route_outbound_chain_empty, name)

@@ -4,6 +4,7 @@ import io.nekohasekai.sagernet.outbound.Outbound
 import io.nekohasekai.sagernet.outbound.json.JsonArray
 import io.nekohasekai.sagernet.outbound.json.JsonObject
 import io.nekohasekai.sagernet.outbound.link.Hosts
+import io.nekohasekai.sagernet.outbound.types.AutoSelector
 import io.nekohasekai.sagernet.outbound.types.Custom
 import io.nekohasekai.sagernet.outbound.types.Dnstt
 import io.nekohasekai.sagernet.outbound.types.MasterDns
@@ -96,7 +97,14 @@ internal class DomainSelectors {
  * route outbound's own group, which a deleted hop then names. [ownXrayInstance]: the outbound is a custom Xray full
  * config, which runs in an Xray instance of its own.
  */
-internal class RouteOutboundGroup(val hopIds: List<Long>, val group: ChainGroup?, val ownXrayInstance: Boolean = false)
+internal class RouteOutboundGroup(
+    val hopIds: List<Long>,
+    val group: ChainGroup?,
+    val ownXrayInstance: Boolean = false,
+    val selector: AutoSelector? = null,
+    val selectorId: Long = -1,
+    val selectorPlan: AutoSelectorPlan? = null,
+)
 
 /**
  * BuildPrerequisites (generate.cpp:137-171) as far as Android generates them: no DNS-server hijack selectors, no
