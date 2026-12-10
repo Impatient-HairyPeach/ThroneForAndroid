@@ -74,7 +74,7 @@ dependencies {
     // 0.24.x reworks the editor's rendering
     implementation("io.github.rosemoe:editor:0.23.7")
 
-    implementation("com.squareup.okhttp3:okhttp:5.5.1")
+    implementation("com.squareup.okhttp3:okhttp:5.3.2")
     implementation("org.yaml:snakeyaml:2.7")
     implementation("com.github.daniel-stoneuk:material-about-library:3.2.0-rc01")
     implementation("com.jakewharton:process-phoenix:3.0.0")
