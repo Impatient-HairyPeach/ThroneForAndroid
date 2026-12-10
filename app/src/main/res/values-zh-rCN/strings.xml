@@ -2617,7 +2617,7 @@
     <!-- Auto selector: priority tiers, failback and passive scoring -->
     <string name="autosel_strategy">选择方式</string>
     <string name="autosel_strategy_latency">最快</string>
-    <string name="autosel_strategy_stable">最稳定 (Least Load)</string>
+    <string name="autosel_strategy_stable">最稳定</string>
     <string name="autosel_strategy_priority">按优先级顺序</string>
     <string name="autosel_strategy_latency_tip">最快：始终使用所有配置中测量结果最佳的那个。</string>
     <string name="autosel_strategy_stable_tip">最稳定 (Least Load)：启用真实连接被动评分、更高切换容差，并在切换时保持现有连接不中断。</string>

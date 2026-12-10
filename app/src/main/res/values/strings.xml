@@ -2877,7 +2877,7 @@
     <!-- Auto selector: priority tiers, failback and passive scoring -->
     <string name="autosel_strategy">Choose</string>
     <string name="autosel_strategy_latency">Fastest</string>
-    <string name="autosel_strategy_stable">Most stable (Least Load)</string>
+    <string name="autosel_strategy_stable">Leastload</string>
     <string name="autosel_strategy_priority">In priority order</string>
     <string name="autosel_strategy_latency_tip">Fastest: always use the best measured profile out of all of them.</string>
     <string name="autosel_strategy_stable_tip">Most stable (Least Load): enables passive real-connection scoring, higher switch tolerance, and keeps existing connections uninterrupted.</string>
