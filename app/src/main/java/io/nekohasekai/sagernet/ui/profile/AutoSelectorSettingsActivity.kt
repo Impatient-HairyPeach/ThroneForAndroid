@@ -15,6 +15,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceDataStore
 import androidx.preference.PreferenceFragmentCompat
+import androidx.preference.SwitchPreference
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import io.nekohasekai.sagernet.Action
 import io.nekohasekai.sagernet.R
@@ -250,6 +251,22 @@ class AutoSelectorSettingsActivity : BindingSettingsActivity<AutoSelector>() {
         }
         onMenu(KEY_STRATEGY) {
             strategy = it
+            if (it == AutoSelector.STRATEGY_STABLE) {
+                val store = DataStore.profileCacheStore
+                val curTol = store.getString("toleranceMs")?.toIntOrNull() ?: AutoSelector.DEFAULT_TOLERANCE_MS
+                if (curTol < AutoSelector.STABLE_MIN_TOLERANCE_MS) {
+                    val v = AutoSelector.STABLE_MIN_TOLERANCE_MS.toString()
+                    store.putString("toleranceMs", v)
+                    findPreference<EditTextPreference>("toleranceMs")?.text = v
+                }
+                store.putBoolean("passive", true)
+                findPreference<SwitchPreference>("passive")?.isChecked = true
+                store.putBoolean("interruptOnSwitch", false)
+                findPreference<SwitchPreference>("interruptOnSwitch")?.isChecked = false
+                balanceOn = false
+                store.putBoolean("balance", false)
+                findPreference<SwitchPreference>("balance")?.isChecked = false
+            }
             refreshStrategy()
             refreshBalance()
         }

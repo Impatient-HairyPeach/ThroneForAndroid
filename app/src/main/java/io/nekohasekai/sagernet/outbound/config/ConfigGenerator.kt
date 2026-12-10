@@ -1096,7 +1096,6 @@ class ConfigGenerator @JvmOverloads constructor(
             return
         }
 
-        val stable = selector.stable
         val group = jsonObjectOf(
             "type" to "auto-selector",
             "tag" to groupTag,
@@ -1107,10 +1106,10 @@ class ConfigGenerator @JvmOverloads constructor(
             "watch_interval" to "${selector.watchIntervalSec}s",
             "active_size" to selector.activeSize,
             "sampling" to AutoSelector.SAMPLING,
-            "tolerance" to if (stable) maxOf(selector.toleranceMs, AutoSelector.STABLE_MIN_TOLERANCE_MS) else selector.toleranceMs,
+            "tolerance" to selector.toleranceMs,
             "expected" to selector.expected,
             "dial_retries" to AutoSelector.DIAL_RETRIES,
-            "interrupt_exist_connections" to if (stable) false else selector.interruptOnSwitch,
+            "interrupt_exist_connections" to selector.interruptOnSwitch,
         )
         if (warm.isNotEmpty()) group["warm"] = warm
         if (pinnedTag.isNotEmpty()) group["pinned"] = pinnedTag
@@ -1119,7 +1118,7 @@ class ConfigGenerator @JvmOverloads constructor(
         val connectivityUrl = selector.connectivityURL.ifEmpty { settings.directTestUrl }
         if (connectivityUrl.isNotEmpty()) group["connectivity_url"] = connectivityUrl
         if (viaUpstream) group["upstream"] = request.upstreamTag
-        if (selector.balance && !stable) {
+        if (selector.balance) {
             group["balance"] = true
             group["balance_mode"] = selector.balanceMode
             group["balance_interval"] = "${AutoSelector.BALANCE_INTERVAL_SEC}s"
@@ -1130,7 +1129,7 @@ class ConfigGenerator @JvmOverloads constructor(
             group["failback_checks"] = AutoSelector.FAILBACK_CHECKS
             group["failback_delay"] = "${AutoSelector.FAILBACK_DELAY_SEC}s"
         }
-        if (selector.passive || stable) {
+        if (selector.passive) {
             group["passive"] = jsonObjectOf("enabled" to true, "site_memory" to "${AutoSelector.SITE_MEMORY_MINS}m")
         }
         state.outbounds.add(group)
