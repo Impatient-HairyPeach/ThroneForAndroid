@@ -914,8 +914,6 @@ class ConfigGenerator @JvmOverloads constructor(
     /** SelectorGroupRequest (generate.cpp) without the traffic crediting, which the service derives from [AutoSelectorBuild]. */
     private class SelectorGroupRequest(
         val groupTag: String,
-        /** Prefix for member outbound chains so multiple auto-selectors never collide on member tags. */
-        val memberPrefix: String = Tags.POOL_CHAIN_PREFIX,
         /** Every member dials through this outbound; empty when they are dialed directly. */
         val upstreamTag: String = "",
         val upstreamResolvesViaDns: Boolean = false,
@@ -923,6 +921,8 @@ class ConfigGenerator @JvmOverloads constructor(
         val landsOnProxy: Boolean = false,
         /** The group whose landing (and, with an upstream, front) already wraps the whole selector. */
         val outerGid: Long = -1,
+        /** Prefix for member outbound chains so multiple auto-selectors never collide on member tags. */
+        val memberPrefix: String = Tags.POOL_CHAIN_PREFIX,
         /** True for route-rule selectors so they do not overwrite the main proxy's status bar state. */
         val isAuxiliary: Boolean = false,
     ) {
