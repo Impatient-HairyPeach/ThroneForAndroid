@@ -9,7 +9,11 @@
 > 2. **Auto Selector 新增 `最稳定 (Least Load)` 稳态策略**：
 >    - 自动启用真实连接被动评分（`passive` + 60 分钟站点记忆）、至少 `500ms` 切换容差、单节点粘性（禁用轮换防 IP 跳动）以及切换不中断现有连接（`interrupt_exist_connections: false`）。
 >
-> 配套桌面端自用分支：[Throne](https://github.com/Impatient-HairyPeach/Throne)
+> **下载 / Download：**
+> - **Releases 下载**：[GitHub Releases](https://github.com/Impatient-HairyPeach/ThroneForAndroid/releases)
+> - **最新云端构建产物（Artifacts）**：[GitHub Actions · Preview APK](https://github.com/Impatient-HairyPeach/ThroneForAndroid/actions/workflows/preview.yml)
+>
+> 配套桌面端自用分支：[Throne](https://github.com/Impatient-HairyPeach/Throne)（[桌面端下载](https://github.com/Impatient-HairyPeach/Throne/releases) / [Actions 构建](https://github.com/Impatient-HairyPeach/Throne/actions/workflows/build.yml)）
 
 ---
 
