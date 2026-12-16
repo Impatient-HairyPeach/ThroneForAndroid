@@ -219,7 +219,6 @@
     <string name="ssh_auth_type_none">无</string>
     <string name="clear_logcat">清空日志</string>
     <string name="menu_log">日志</string>
-    <string name="menu_tools">工具</string>
     <string name="wireguard_local_address">本地地址</string>
     <string name="wireguard_public_key">节点公钥</string>
     <string name="wireguard_psk">节点预共享密钥</string>
@@ -411,6 +410,7 @@
     <string name="anytls_idle_session_timeout">空闲会话超时</string>
     <string name="anytls_min_idle_session">最小空闲会话数</string>
     <string name="app_not_installed">%s（未安装）</string>
+    <string name="route_add">添加路由配置</string>
     <string name="auto_connect_superseded">已被始终开启的 VPN 取代</string>
     <string name="auto_update_interval">更新间隔</string>
     <string name="auto_update_interval_sum">%d 分钟</string>
@@ -534,7 +534,7 @@
     <string name="autosel_skip_extra_core">额外核心配置</string>
     <string name="autosel_skip_full_config">完整配置型配置</string>
     <string name="autosel_skip_malformed">配置无法解析</string>
-    <string name="autosel_skip_management">OpenVPN 或 OpenConnect 配置</string>
+    <string name="autosel_skip_management">OpenVPN、OpenConnect 或 IKEv2 配置</string>
     <string name="autosel_skip_meta">链式或自动选择</string>
     <string name="autosel_skip_missing">配置缺失</string>
     <string name="autosel_skip_name">被名称过滤排除</string>
@@ -645,6 +645,7 @@
     <string name="cag_private_range_bypass">私有网段绕过</string>
     <string name="cag_profile_list">配置列表</string>
     <string name="cag_remote_profiles">远程路由配置</string>
+    <string name="cag_route_data">列表与 Geo 资源</string>
     <string name="cag_route_profiles">路由配置</string>
     <string name="cag_security">安全</string>
     <string name="cag_statistics">统计</string>
@@ -917,6 +918,33 @@
     <string name="oem_background_summary">可能导致 Throne 在后台被停止的设备专属设置</string>
     <string name="one_per_line">每行一个</string>
     <string name="openconnect_auth_group">认证组</string>
+    <string name="vpn_only_advertised_routes">仅路由通告的网络</string>
+    <string name="vpn_tunnel_dns">隧道 DNS</string>
+    <string name="vpn_tunnel_dns_none">无</string>
+    <string name="vpn_tunnel_dns_prefer">优先</string>
+    <string name="vpn_tunnel_dns_strict">严格</string>
+    <string name="ikev2_transport">传输</string>
+    <string name="ikev2_transport_udp_encapsulation">UDP 封装</string>
+    <string name="ikev2_remote_id">远程 ID</string>
+    <string name="ikev2_local_id">本地 ID</string>
+    <string name="ikev2_auth_method">方法</string>
+    <string name="ikev2_auth_psk">预共享密钥</string>
+    <string name="ikev2_auth_eap_mschapv2">用户名和密码 (EAP-MSCHAPv2)</string>
+    <string name="ikev2_auth_certificate">证书</string>
+    <string name="ikev2_eap_identity">EAP 身份</string>
+    <string name="ikev2_eap_server_name">EAP 服务器名称</string>
+    <string name="ikev2_eap_ca_certificate">EAP CA 证书</string>
+    <string name="ikev2_nat_traversal_port">NAT 穿越端口</string>
+    <string name="ikev2_tcp_fallback">TCP 回退</string>
+    <string name="ikev2_tcp_fallback_port">TCP 回退端口</string>
+    <string name="ikev2_dpd_interval">DPD 间隔</string>
+    <string name="ikev2_ike_proposals">IKE 提议</string>
+    <string name="ikev2_esp_proposals">ESP 提议</string>
+    <string name="ikev2_post_quantum">后量子</string>
+    <string name="ikev2_post_quantum_preferred">优先</string>
+    <string name="ikev2_post_quantum_required">必需</string>
+    <string name="ikev2_ike_lifetime">IKE 生存期</string>
+    <string name="ikev2_child_lifetime">子 SA 生存期</string>
     <string name="openconnect_flavor">Flavor</string>
     <string name="openconnect_server_path">服务器路径</string>
     <string name="openvpn_ca_certificate">CA 证书</string>
@@ -1010,6 +1038,9 @@
     <string name="profiles_test_queued">排队中</string>
     <string name="profiles_test_speed">速度测试</string>
     <string name="profiles_test_speed_current">测试当前连接的速度</string>
+    <string name="go_to_running_profile">转到正在运行的配置档</string>
+    <string name="group_list_all">所有分组</string>
+    <string name="group_list_filter">筛选分组</string>
     <string name="profiles_test_start">开始</string>
     <string name="profiles_test_stop">停止测试</string>
     <string name="profiles_test_url">URL 测试</string>
@@ -1040,11 +1071,14 @@
     <string name="route_clone">克隆</string>
     <string name="route_cloned">已添加 %s</string>
     <string name="route_delete_last">路由配置不能为空，请尝试添加另一个配置或编辑当前配置</string>
-    <string name="route_download_empty">没有可用的路由配置包。请刷新仓库列表后重试。</string>
-    <string name="route_download_profiles">下载配置</string>
+    <string name="route_download_empty">未找到内置路由配置。</string>
+    <string name="route_refresh_list">刷新</string>
+    <string name="route_country_china">中国</string>
+    <string name="route_country_iran">伊朗</string>
+    <string name="route_country_russia">俄罗斯</string>
+    <string name="route_download_profiles">内置路由配置</string>
     <string name="route_export_package_note">匹配应用的规则仅在 Android 上生效。桌面版会忽略应用条件，因此在那里此类规则匹配所有连接。</string>
     <string name="route_export_warnings_title">已导出，但有警告</string>
-    <string name="route_import">导入</string>
     <string name="route_import_clipboard_profile">从剪贴板导入路由配置「%s」？</string>
     <string name="route_import_clipboard_rules">从剪贴板导入路由规则列表？</string>
     <string name="route_import_clipboard_title">从剪贴板导入</string>
@@ -1068,9 +1102,8 @@
     <string name="route_item_remote_never">远程 · 尚未更新</string>
     <string name="route_item_remote_updated">远程 · 已于 %s 更新</string>
     <string name="route_link_copied">已复制！</string>
-    <string name="route_new">新建</string>
-    <string name="route_new_remote">远程配置</string>
-    <string name="route_new_structured">结构化配置</string>
+    <string name="route_new_remote">从 URL 添加远程配置</string>
+    <string name="route_new_structured">新建配置</string>
     <string name="route_options">更多选项</string>
     <string name="route_profile_add_rule">添加规则</string>
     <string name="route_profile_auto_update">自动更新</string>
@@ -1097,8 +1130,6 @@
     <string name="route_profile_title">路由配置</string>
     <string name="route_profile_url">URL</string>
     <string name="route_profile_url_hint">https://…（throne://route 链接、base64 或 JSON）</string>
-    <string name="route_profiles">路由配置</string>
-    <string name="route_profiles_sum">创建、编辑、导入与下载路由配置</string>
     <string name="route_raw_not_usable">来自 Throne 桌面版的原始路由配置无法在 Android 上使用。</string>
     <string name="route_raw_notice">此原始路由配置在 Throne 桌面版上创建。保持原样以便备份后交回桌面版；Android 无法编辑或使用它。</string>
     <string name="route_raw_fallback_log">来自 Throne 桌面版的原始路由配置 \"%1$s\" 无法在 Android 上使用；改用 \"%2$s\" 进行路由。</string>
@@ -1109,7 +1140,6 @@
     <string name="route_remote_add_title">添加远程路由配置</string>
     <string name="route_remote_auto_update">自动更新</string>
     <string name="route_remote_invalid">链接中不包含任何有效的远程路由配置。</string>
-    <string name="route_repo_done">仓库列表已刷新：%1$d 个规则集，%2$d 个配置包</string>
     <string name="route_repo_failed">部分文件下载失败：\n%s</string>
     <string name="route_repo_running">正在下载规则集列表与路由配置…</string>
     <string name="route_rule_action">动作</string>
@@ -1183,7 +1213,7 @@
     <string name="route_summary_private_source_ip">私有源 IP</string>
     <string name="route_switched">路由配置：%s</string>
     <string name="route_group_keeps_own">分组 \"%1$s\" 使用自己的路由配置，因此正在运行的配置会继续使用它。</string>
-    <string name="route_update_all">更新全部远程配置</string>
+    <string name="route_update_all">更新远程配置</string>
     <string name="route_update_cancelled">已取消：更新了 %2$d 个中的 %1$d 个，%3$d 个失败。</string>
     <string name="route_update_cancelled_title">更新已取消</string>
     <string name="route_update_cancelling">正在取消…</string>
@@ -1225,7 +1255,7 @@
     <string name="settings_presets">预设</string>
     <string name="settings_presets_sum">多路复用、TLS 分片、uTLS、HTTP/2 与 QUIC 默认值</string>
     <string name="settings_routing">路由</string>
-    <string name="settings_routing_sum">域名策略、规则集镜像、AdBlock、配置更新</string>
+    <string name="settings_routing_sum">域名策略、规则集、AdBlock、IP 列表、Geo 资源</string>
     <string name="settings_subscriptions_sum">自动更新、HWID、UserAgent、应用请求</string>
     <string name="settings_testing">测试</string>
     <string name="settings_testing_sum">延迟与速度测试</string>
@@ -1699,7 +1729,7 @@
         <item quantity="other">已选择 %d 项</item>
     </plurals>
     <plurals name="route_endpoints_notice">
-        <item quantity="other">有 %d 个桌面端点配置（OpenVPN / OpenConnect）随此路由配置保留，但不会在 Android 上运行。</item>
+        <item quantity="other">有 %d 个桌面端点配置（OpenVPN / OpenConnect / IKEv2）随此路由配置保留，但不会在 Android 上运行。</item>
     </plurals>
     <plurals name="route_export_dropped">
         <item quantity="other">有 %d 条规则因其服务器配置已不存在而被省略。</item>
@@ -2326,6 +2356,30 @@
     <string name="validation_oc_host_no_address">已跳过没有地址的主机条目。</string>
     <string name="validation_oc_host_ipsec">已跳过 \"%1$s\"：OpenConnect 端点不支持 IKEv2/IPsec。</string>
     <string name="validation_oc_host_unreadable">已跳过无法读取的主机地址：%1$s</string>
+    <string name="validation_ikev2_unknown_algorithm">未知算法 \"%1$s\"。</string>
+    <string name="validation_ikev2_encryption_missing">添加一个加密算法，例如 aes256gcm16。</string>
+    <string name="validation_ikev2_aead_mixed">AEAD 与非 AEAD 加密算法不能组合使用。</string>
+    <string name="validation_ikev2_integrity_missing">非 AEAD 加密需要完整性算法，例如 sha256。</string>
+    <string name="validation_ikev2_prf_missing">添加一个 PRF，例如 prfsha256。</string>
+    <string name="validation_ikev2_noesn_ike">noesn 仅适用于 ESP 提议。</string>
+    <string name="validation_ikev2_key_exchange_missing">添加一个密钥交换方法，例如 curve25519。</string>
+    <string name="validation_ikev2_mlkem_additional">ML-KEM 在此只能作为附加密钥交换，例如 ke1_mlkem768。</string>
+    <string name="validation_ikev2_weak_algorithm">%1$s 是弱算法；仅在服务器需要时使用。</string>
+    <string name="validation_ikev2_identity_dn">以 属性=值 对的形式写出可分辨名称，例如 dn:CN=vpn.example.com, O=Example。</string>
+    <string name="validation_ikev2_identity_key_id">在 @# 之后以偶数个十六进制数字写出密钥 ID。</string>
+    <string name="validation_ikev2_identity_empty">在 @@ 之后写出身份标识。</string>
+    <string name="validation_ikev2_identity_domain">使用不含空格的 ASCII 字符域名。</string>
+    <string name="validation_ikev2_post_quantum_proposals">后量子密钥交换自带 IKE 提议；请清空 IKE 提议或将其关闭。</string>
+    <string name="validation_ikev2_file_paths">不导入文件路径；请将证书或密钥粘贴到配置中。</string>
+    <string name="validation_ikev2_auth_multiple">只设置一种登录方式：预共享密钥、用户名和密码、证书或 EAP-TLS。</string>
+    <string name="validation_ikev2_psk_missing">输入预共享密钥。</string>
+    <string name="validation_ikev2_username_missing">输入用户名。</string>
+    <string name="validation_ikev2_password_missing">输入密码。</string>
+    <string name="validation_ikev2_client_certificate_missing">添加客户端证书。</string>
+    <string name="validation_ikev2_client_key_missing">添加客户端密钥。</string>
+    <string name="validation_ikev2_nat_port_ignored">只有 UDP 传输使用此端口，因此它被忽略。</string>
+    <string name="validation_ikev2_tcp_fallback_ignored">TCP 传输无需回退，因此此项被忽略。</string>
+    <string name="validation_ikev2_tcp_fallback_port_ignored">只有 TCP 回退使用此端口，因此它被忽略。</string>
     <string name="validation_ovpn_interval_min">必须为 0 或至少 1s。</string>
     <string name="validation_ovpn_cipher_colons">请用逗号而不是冒号分隔密码。</string>
     <string name="validation_ovpn_cipher_name">不是 OpenVPN 密码名称。请使用 AES-256-GCM、CHACHA20-POLY1305 或 AES-256-CBC 这样的名称。</string>
@@ -2695,7 +2749,7 @@
     <string name="chain_step_group_proxy_missing">分组的前置或落地代理已不存在</string>
     <string name="chain_step_group_proxy_invalid">分组的前置或落地代理无效；详情见日志</string>
     <string name="chain_step_untestable">含自定义 Xray 配置跳的链无法测试</string>
-    <string name="route_tester">路由路径查询</string>
+    <string name="route_tester">路由查询</string>
     <string name="route_tester_target">测试对象</string>
     <string name="route_tester_target_running">运行中的配置</string>
     <string name="route_tester_draft">%1$s(未保存的更改)</string>
@@ -3038,7 +3092,6 @@
     <plurals name="scan_warp_log_found">
         <item quantity="other">已找到 %d 个端点</item>
     </plurals>
-    <string name="iplist_manage">管理 IP 列表</string>
     <string name="iplist_title">IP 列表</string>
     <string name="iplist_empty">还没有 IP 列表。</string>
     <string name="iplist_new">新建</string>
@@ -3333,6 +3386,8 @@
     <string name="mieru_mtu_hint">仅限 UDP，1280 到 1500。空：mieru 的默认值。</string>
     <string name="mieru_preset_fixed_nonce">固定 Nonce (移动网络 DPI)</string>
     <string name="mieru_preset_fixed_nonce_tip">用于会丢弃新会话的 DPI，例如俄罗斯的移动网络。</string>
+    <string name="mieru_preset_fragment_first_packet">分片首个数据包</string>
+    <string name="mieru_preset_fragment_first_packet_tip">拆分每个连接的首个数据包，用于检查该数据包的 DPI。</string>
     <string name="validation_mieru_binding_protocol">请在端口后写 /TCP 或 /UDP。</string>
     <string name="validation_mieru_hashed_password">该配置只包含哈希后的密码；Throne 需要原始密码。</string>
     <string name="validation_mieru_dialer">SOCKS5 拨号器 (dialer) 未被导入；请改为用代理链在它前面放一个 SOCKS5 配置档。</string>

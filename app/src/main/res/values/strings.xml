@@ -260,7 +260,6 @@
     <string name="ssh_auth_type_none">None</string>
     <string name="ssh_private_key">Private key</string>
     <string name="ssh_private_key_passphrase">Private key passphrase</string>
-    <string name="menu_tools">Tools</string>
     <string name="menu_log">Logs</string>
     <string name="clear_logcat">Clear logs</string>
     <string name="wireguard_local_address">Local address</string>
@@ -574,6 +573,33 @@
     <string name="openconnect_server_path">Server path</string>
     <string name="openconnect_flavor">Flavor</string>
     <string name="openconnect_auth_group">Auth group</string>
+    <string name="vpn_only_advertised_routes">Only route advertised network</string>
+    <string name="vpn_tunnel_dns">Tunnel DNS</string>
+    <string name="vpn_tunnel_dns_none">None</string>
+    <string name="vpn_tunnel_dns_prefer">Prefer</string>
+    <string name="vpn_tunnel_dns_strict">Strict</string>
+    <string name="ikev2_transport">Transport</string>
+    <string name="ikev2_transport_udp_encapsulation">UDP encapsulation</string>
+    <string name="ikev2_remote_id">Remote ID</string>
+    <string name="ikev2_local_id">Local ID</string>
+    <string name="ikev2_auth_method">Method</string>
+    <string name="ikev2_auth_psk">Pre-shared key</string>
+    <string name="ikev2_auth_eap_mschapv2">Username and password (EAP-MSCHAPv2)</string>
+    <string name="ikev2_auth_certificate">Certificate</string>
+    <string name="ikev2_eap_identity">EAP identity</string>
+    <string name="ikev2_eap_server_name">EAP server name</string>
+    <string name="ikev2_eap_ca_certificate">EAP CA certificate</string>
+    <string name="ikev2_nat_traversal_port">NAT traversal port</string>
+    <string name="ikev2_tcp_fallback">TCP fallback</string>
+    <string name="ikev2_tcp_fallback_port">TCP fallback port</string>
+    <string name="ikev2_dpd_interval">DPD interval</string>
+    <string name="ikev2_ike_proposals">IKE proposals</string>
+    <string name="ikev2_esp_proposals">ESP proposals</string>
+    <string name="ikev2_post_quantum">Post-quantum</string>
+    <string name="ikev2_post_quantum_preferred">Preferred</string>
+    <string name="ikev2_post_quantum_required">Required</string>
+    <string name="ikev2_ike_lifetime">IKE lifetime</string>
+    <string name="ikev2_child_lifetime">Child lifetime</string>
     <string name="custom_config_type">Config type</string>
     <string name="action_vless">VLESS</string>
     <string name="action_vless_xray">VLESS (Xray)</string>
@@ -621,6 +647,7 @@
     <string name="action_masque">MASQUE</string>
     <string name="action_openvpn">OpenVPN</string>
     <string name="action_openconnect">OpenConnect</string>
+    <string name="action_ikev2" translatable="false">IKEv2</string>
     <string name="edit_as_json">Edit as JSON</string>
     <string name="raw_json_invalid">The JSON is not a valid profile of this type</string>
     <string name="project_website">Project website</string>
@@ -640,7 +667,7 @@
     <string name="settings_tun">TUN / VPN</string>
     <string name="settings_tun_sum">Stack, MTU, IPv6, private ranges, per-app proxy</string>
     <string name="settings_routing">Routing</string>
-    <string name="settings_routing_sum">Domain strategies, rule-set mirror, AdBlock, profile updates</string>
+    <string name="settings_routing_sum">Domain strategies, rule-sets, AdBlock, IP lists, geo assets</string>
     <string name="settings_dns">DNS</string>
     <string name="settings_dns_sum">DNS servers, FakeIP, predefined answers, cache</string>
     <string name="settings_presets">Presets</string>
@@ -666,6 +693,7 @@
     <string name="cag_tun_address">Tun address</string>
     <string name="cag_common">Common</string>
     <string name="cag_remote_profiles">Remote route profiles</string>
+    <string name="cag_route_data">Lists and geo assets</string>
     <string name="cag_dns_servers">Servers</string>
     <string name="cag_cache">Cache</string>
     <string name="cag_mux_sing_box">Multiplex (sing-box)</string>
@@ -836,13 +864,16 @@
     <!-- routing: route profiles, rules and pickers -->
     <string name="picker_selected">%d selected</string>
     <string name="app_not_installed">%s (not installed)</string>
-    <string name="route_new">New</string>
-    <string name="route_new_structured">Structured profile</string>
-    <string name="route_new_remote">Remote profile</string>
-    <string name="route_import">Import</string>
-    <string name="route_download_profiles">Download profiles</string>
-    <string name="route_download_empty">No route profile bundles are available. Refresh the repository list and try again.</string>
-    <string name="route_update_all">Update all remote profiles</string>
+    <string name="route_add">Add routing profile</string>
+    <string name="route_new_structured">New profile</string>
+    <string name="route_new_remote">Remote profile from URL</string>
+    <string name="route_download_profiles">Built-in profiles</string>
+    <string name="route_download_empty">No built-in profiles found.</string>
+    <string name="route_refresh_list">Refresh</string>
+    <string name="route_country_china">China</string>
+    <string name="route_country_iran">Iran</string>
+    <string name="route_country_russia">Russia</string>
+    <string name="route_update_all">Update remote profiles</string>
     <string name="route_update_rule_sets">Update rule-sets</string>
     <string name="route_refresh_repo">Refresh repository list</string>
     <string name="route_settings">Routing settings</string>
@@ -917,12 +948,9 @@
         <item quantity="other">%d remote rule-sets refreshed</item>
     </plurals>
     <string name="route_repo_running">Downloading the rule-set list and the route profiles…</string>
-    <string name="route_repo_done">Repository list refreshed: %1$d rule-sets, %2$d profile bundles</string>
     <string name="route_repo_failed">Some files could not be downloaded:\n%s</string>
     <string name="route_profile_quick_switch">Routing profile</string>
     <string name="route_profile_current">Current routing profile</string>
-    <string name="route_profiles">Routing profiles</string>
-    <string name="route_profiles_sum">Create, edit, import and download routing profiles</string>
     <string name="cag_route_profiles">Routing profiles</string>
     <string name="route_profile_title">Route profile</string>
     <string name="route_profile_name">Name</string>
@@ -1214,6 +1242,9 @@
     <string name="profiles_test_ip">IP &amp; country test</string>
     <string name="profiles_test_speed">Speed test</string>
     <string name="profiles_test_speed_current">Speed test current connection</string>
+    <string name="go_to_running_profile">Go to running profile</string>
+    <string name="group_list_all">All groups</string>
+    <string name="group_list_filter">Filter groups</string>
     <string name="profiles_test_stop">Stop testing</string>
     <string name="profiles_remove">Remove</string>
     <string name="profiles_remove_duplicates">Duplicates</string>
@@ -1468,7 +1499,7 @@
     <string name="autosel_skip_full_config">full config profile</string>
     <string name="autosel_skip_malformed">config does not parse</string>
     <string name="autosel_skip_tailscale">Tailscale profile</string>
-    <string name="autosel_skip_management">OpenVPN or OpenConnect profile</string>
+    <string name="autosel_skip_management">OpenVPN, OpenConnect or IKEv2 profile</string>
     <string name="autosel_skip_name">filtered out by name</string>
     <string name="autosel_skip_country">filtered out by country</string>
     <string name="autosel_skip_xray_chained">Xray full config cannot be combined with the group\'s proxies</string>
@@ -1806,8 +1837,8 @@
     <string name="route_raw_notice">This raw routing profile was made on Throne desktop. It is kept unchanged so that backups give it back to the desktop; Android cannot edit or use it.</string>
     <string name="route_raw_fallback_log">The raw routing profile \"%1$s\" from Throne desktop cannot be used on Android; routing with \"%2$s\" instead.</string>
     <plurals name="route_endpoints_notice">
-        <item quantity="one">%d desktop endpoint profile (OpenVPN / OpenConnect) is kept with this routing profile but not run on Android.</item>
-        <item quantity="other">%d desktop endpoint profiles (OpenVPN / OpenConnect) are kept with this routing profile but not run on Android.</item>
+        <item quantity="one">%d desktop endpoint profile (OpenVPN / OpenConnect / IKEv2) is kept with this routing profile but not run on Android.</item>
+        <item quantity="other">%d desktop endpoint profiles (OpenVPN / OpenConnect / IKEv2) are kept with this routing profile but not run on Android.</item>
     </plurals>
 
     <!-- updater and logs -->
@@ -2523,6 +2554,30 @@
     <string name="validation_oc_host_no_address">Skipped a host entry without an address.</string>
     <string name="validation_oc_host_ipsec">Skipped \"%1$s\": IKEv2/IPsec is not spoken by the OpenConnect endpoint.</string>
     <string name="validation_oc_host_unreadable">Skipped an unreadable host address: %1$s</string>
+    <string name="validation_ikev2_unknown_algorithm">Unknown algorithm \"%1$s\".</string>
+    <string name="validation_ikev2_encryption_missing">Add an encryption algorithm, such as aes256gcm16.</string>
+    <string name="validation_ikev2_aead_mixed">AEAD and non-AEAD encryption algorithms cannot be combined.</string>
+    <string name="validation_ikev2_integrity_missing">Non-AEAD encryption needs an integrity algorithm, such as sha256.</string>
+    <string name="validation_ikev2_prf_missing">Add a PRF, such as prfsha256.</string>
+    <string name="validation_ikev2_noesn_ike">noesn applies only to ESP proposals.</string>
+    <string name="validation_ikev2_key_exchange_missing">Add a key exchange method, such as curve25519.</string>
+    <string name="validation_ikev2_mlkem_additional">ML-KEM can only be an additional key exchange here, as in ke1_mlkem768.</string>
+    <string name="validation_ikev2_weak_algorithm">%1$s is a weak algorithm; use it only for a server that needs it.</string>
+    <string name="validation_ikev2_identity_dn">Write the distinguished name as attribute=value pairs, as in dn:CN=vpn.example.com, O=Example.</string>
+    <string name="validation_ikev2_identity_key_id">After @# write the key ID as an even number of hexadecimal digits.</string>
+    <string name="validation_ikev2_identity_empty">Write the identity after @@.</string>
+    <string name="validation_ikev2_identity_domain">Use a domain name of ASCII characters without spaces.</string>
+    <string name="validation_ikev2_post_quantum_proposals">Post-quantum key exchange brings its own IKE proposals; clear the IKE proposals or turn it off.</string>
+    <string name="validation_ikev2_file_paths">File paths are not imported; paste the certificate or key into the profile instead.</string>
+    <string name="validation_ikev2_auth_multiple">Set only one way to sign in: a pre-shared key, a username and password, a certificate or EAP-TLS.</string>
+    <string name="validation_ikev2_psk_missing">Enter the pre-shared key.</string>
+    <string name="validation_ikev2_username_missing">Enter the username.</string>
+    <string name="validation_ikev2_password_missing">Enter the password.</string>
+    <string name="validation_ikev2_client_certificate_missing">Add the client certificate.</string>
+    <string name="validation_ikev2_client_key_missing">Add the client key.</string>
+    <string name="validation_ikev2_nat_port_ignored">Only the UDP transport uses this port, so it is ignored.</string>
+    <string name="validation_ikev2_tcp_fallback_ignored">The TCP transport has nothing to fall back from, so this is ignored.</string>
+    <string name="validation_ikev2_tcp_fallback_port_ignored">Only TCP fallback uses this port, so it is ignored.</string>
     <string name="validation_ovpn_interval_min">Must be 0 or at least 1s.</string>
     <string name="validation_ovpn_cipher_colons">Separate the ciphers with commas, not colons.</string>
     <string name="validation_ovpn_cipher_name">Not an OpenVPN cipher name. Use a name such as AES-256-GCM, CHACHA20-POLY1305 or AES-256-CBC.</string>
@@ -2808,7 +2863,7 @@
     <string name="subs_filter_unknown_type">Unknown protocol in Remove types, ignored: %1$s</string>
     <string name="subs_running_updated_later">%1$s was changed by the update while running; the change applies on its next start.</string>
     <string name="subs_running_updated_reconnect">%1$s was changed by the update; reconnecting with its new settings.</string>
-    <string name="route_tester">Route path lookup</string>
+    <string name="route_tester">Route lookup</string>
     <string name="route_tester_target">Test against</string>
     <string name="route_tester_target_running">Running configuration</string>
     <string name="route_tester_draft">%1$s (unsaved changes)</string>
@@ -3265,7 +3320,6 @@
     </plurals>
 
     <!-- IP lists manager and editor, endpoint and resolver sources -->
-    <string name="iplist_manage">Manage IP lists</string>
     <string name="iplist_title">IP lists</string>
     <string name="iplist_empty">No IP lists yet.</string>
     <string name="iplist_new">New</string>
@@ -3582,6 +3636,8 @@
     <string name="mieru_mtu_hint">UDP only, 1280 to 1500. Empty: mieru\'s default.</string>
     <string name="mieru_preset_fixed_nonce">Fixed Nonce (Mobile DPI)</string>
     <string name="mieru_preset_fixed_nonce_tip">For DPI that drops new sessions, as on Russian mobile networks.</string>
+    <string name="mieru_preset_fragment_first_packet">Fragment First Packet</string>
+    <string name="mieru_preset_fragment_first_packet_tip">Splits each connection\'s first packet, for DPI that inspects it.</string>
     <string name="validation_mieru_binding_protocol">Write /TCP or /UDP after the port.</string>
     <string name="validation_mieru_hashed_password">The configuration holds only a hashed password; Throne needs the password itself.</string>
     <string name="validation_mieru_dialer">The SOCKS5 dialer was not imported; chain a SOCKS5 profile in front instead.</string>
