@@ -35,11 +35,12 @@
     <string name="service_mode">Service mode</string>
     <string name="service_mode_proxy">Proxy only</string>
     <string name="service_mode_vpn" translatable="false">VPN</string>
+    <string name="service_mode_root">Root</string>
     <string name="port_proxy">Proxy port</string>
     <string name="disable_mixed_inbound">Disable mixed inbound</string>
     <string name="disable_mixed_inbound_sum">Pure TUN inbound; do not listen on the local proxy port</string>
     <string name="mixed_inbound_disabled">Disabled</string>
-    <string name="disable_mixed_inbound_proxy_toast">Disabling only takes effect in TUN mode; currently listening on port: %1$d</string>
+    <string name="disable_mixed_inbound_proxy_toast">Disabling only takes effect in VPN mode; currently listening on port: %1$d</string>
     <string name="allow_access">Allow connections from the LAN</string>
     <string name="allow_access_sum">Listen on all interfaces (::) instead of loopback</string>
     <string name="cag_ws">WebSocket settings</string>
@@ -272,6 +273,11 @@
         and less secure. This project strives for the strongest security against traffic analysis.
         Using it in an insecure way defeats its purpose. \n\nIf you must use this, try N=2 first to
         see if it solves your issues. Strongly recommend against using more than 4 connections here.</string>
+    <string name="stream_receive_window">Stream receive window</string>
+    <string name="connection_receive_window">Connection receive window</string>
+    <string name="receive_window_hint">A size such as 8m or 512kb, or a byte count</string>
+    <string name="connection_rotation_interval">Connection rotation interval</string>
+    <string name="connection_rotation_interval_hint">New requests move to a fresh connection once the current one is this old, for example 10m. HTTP/2 and HTTP/3 only.</string>
 
     <string name="mtu" translatable="false">MTU</string>
 
@@ -564,6 +570,15 @@
     <string name="dial_reuse_addr">Reuse address</string>
     <string name="masque_http_version">HTTP version</string>
     <string name="masque_disable_version_fallback">Disable version fallback</string>
+    <string name="masque_client_http2_connect_mode">HTTP/2 CONNECT mode</string>
+    <string name="masque_client_connect_extended">Extended</string>
+    <string name="masque_client_connect_plain">Plain</string>
+    <string name="masque_client_capsule_context_id">Include context ID in capsules</string>
+    <string name="masque_client_capsule_context_id_sum">Turn off for servers that send raw IP packets in capsules</string>
+    <string name="masque_client_protocol">Protocol token</string>
+    <string name="masque_client_address">Static addresses</string>
+    <string name="masque_client_address_auto">Assigned by the server</string>
+    <string name="masque_client_headers">Extra headers</string>
     <string name="raw_json_summary">Edit every field of this profile as JSON</string>
     <string name="raw_json">Raw JSON</string>
     <string name="openvpn_static_challenge">Static challenge</string>
@@ -645,6 +660,7 @@
     <string name="masterdns_mtu_auto_remove_low">Drop resolvers below the minimum MTU</string>
     <string name="action_direct">Direct</string>
     <string name="action_masque">MASQUE</string>
+    <string name="action_masque_client" translatable="false">MASQUE IP</string>
     <string name="action_openvpn">OpenVPN</string>
     <string name="action_openconnect">OpenConnect</string>
     <string name="action_ikev2" translatable="false">IKEv2</string>
@@ -837,10 +853,10 @@
     <string name="xray_geo_save_failed">could not save %s</string>
     <string name="xray_geo_aborted">aborted</string>
     <string name="xray_geo_not_downloadable">An Xray config needs %s, which cannot be downloaded automatically: only geoip.dat and geosite.dat have a source.</string>
-    <string name="xray_geo_start_download_failed">%s\nCheck the source in Settings › Core › Xray geo assets, or connect with another profile and use Download now there.</string>
+    <string name="xray_geo_start_download_failed">%s\nCheck the source in Settings › Routing › Xray geo assets, or connect with another profile and use Download now there.</string>
     <string name="xray_geo_some_category">a category</string>
-    <string name="xray_geo_missing_category">The Xray config \"%1$s\" needs \"%2$s\", but the installed %3$s does not contain it. Downloading it again from the same source will not help: choose a source that provides it in Settings › Core › Xray geo assets.</string>
-    <string name="xray_geo_missing_file">The Xray config \"%1$s\" needs %2$s, which is not installed. Download it in Settings › Core › Xray geo assets.</string>
+    <string name="xray_geo_missing_category">The Xray config \"%1$s\" needs \"%2$s\", but the installed %3$s does not contain it. Downloading it again from the same source will not help: choose a source that provides it in Settings › Routing › Xray geo assets.</string>
+    <string name="xray_geo_missing_file">The Xray config \"%1$s\" needs %2$s, which is not installed. Download it in Settings › Routing › Xray geo assets.</string>
     <string name="xray_geo_test_warning_title">Xray configs left untested</string>
     <string name="skip_cert_sum">Skip TLS certificate verification by default (allowInsecure)</string>
     <string name="use_mozilla_certs">Use Mozilla certificate store</string>
@@ -996,6 +1012,8 @@
     <string name="route_outbound_no_exit_hint">Like Proxy, but skips WARP while it is on.</string>
     <string name="route_rule_reject_method">Reject method</string>
     <string name="route_rule_strategy">Resolve strategy</string>
+    <string name="route_rule_route_only">Route only</string>
+    <string name="route_rule_route_only_sum">Resolve only to match the rules; outbounds that take a domain still get the domain</string>
     <string name="route_rule_override_destination">Override destination</string>
     <string name="route_rule_override_destination_sum">Use the sniffed domain as the connection\'s destination</string>
     <string name="route_rule_domain_suffix">Domain suffix</string>
@@ -1959,6 +1977,7 @@
     <!-- Kill switch -->
     <string name="kill_switch">Kill switch</string>
     <string name="kill_switch_summary">In VPN mode, block all traffic outside Throne, even with no profile on</string>
+    <string name="kill_switch_summary_root">In VPN and Root mode, block all traffic outside Throne, even with no profile on</string>
     <string name="kill_switch_blocking">Kill switch is blocking traffic</string>
     <string name="kill_switch_disable">Disable kill switch</string>
     <string name="kill_switch_blocks_request">The kill switch blocks this request while no profile is running.</string>
@@ -3611,11 +3630,21 @@
     <string name="validation_hysteria_xray_gecko">Its packetSize turns the link\'s salamander obfuscation into gecko, as Xray runs it.</string>
     <string name="validation_hysteria_xray_reno">sing-box has no Reno congestion control, so BBR is used.</string>
     <string name="validation_hysteria_xray_remote_ips">sing-box hops between ports only, so these addresses were dropped.</string>
-    <string name="validation_masque_link_sign_in">This link is for a MASQUE server that signs in with a password, such as a 3x-ui panel. That needs a generic MASQUE client, which Throne does not have yet; Throne connects only to Cloudflare WARP.</string>
+    <string name="validation_masque_link_sign_in">This link signs in with a header other than Basic. Create a MASQUE IP profile and add that header under Extra headers.</string>
     <string name="validation_masque_link_no_key">The link has no WARP device key. Create a MASQUE profile and use Generate WARP identity instead.</string>
     <string name="validation_masque_link_generic">Ignored; Throne opens a WARP tunnel with Cloudflare\'s own request, without custom headers, host or path.</string>
     <string name="validation_masque_l4proxy">Throne has no TCP-only proxy mode, so this runs as a full MASQUE tunnel, UDP included.</string>
     <string name="validation_masque_uri">Throne always opens the tunnel at https://cloudflareaccess.com, so a server that needs this address refuses it.</string>
+    <string name="validation_masque_client_path_slash">Must start with /.</string>
+    <string name="validation_masque_client_path_chars">Use printable ASCII characters without spaces.</string>
+    <string name="validation_masque_client_path_expression">Close each {expression}, name a variable in it and use no + # . / or ; operator.</string>
+    <string name="validation_masque_client_auth_header">The user name and password replace this Authorization header.</string>
+    <string name="validation_masque_client_utls_quic">HTTP/3 cannot use a uTLS fingerprint, so it is ignored; choose HTTP/2 or HTTP/1.1 to use it.</string>
+    <string name="validation_masque_client_dropped">Not imported; Throne runs the tunnel on its own stack and advertises no routes.</string>
+    <string name="validation_http_version_tls">HTTP/3 needs TLS.</string>
+    <string name="validation_http2_version_tls">HTTP/2 without fallback needs TLS.</string>
+    <string name="validation_http_version_path">Only HTTP/1.1 sends a path or a Host header; choose Auto or HTTP/1.1.</string>
+    <string name="validation_http_rotation_version">HTTP/1.1 cannot rotate connections; clear it or choose another HTTP version.</string>
     <string name="validation_wg_warp_no_key">This link has no WARP key: the app it was made for registers a WARP device itself. Create a WireGuard profile and use Generate WARP config instead.</string>
     <string name="validation_wg_warp_endpoint">The link lets the app pick a WARP endpoint; Throne uses %1$s:%2$s. If it does not connect, use Find WARP endpoint in the editor.</string>
     <string name="validation_wg_obfs_unknown">Unknown obfuscation, ignored; the server may not accept the connection without it.</string>
@@ -3699,4 +3728,28 @@
     <string name="validation_xray_clash_ech_config">Add the server\'s base64 ECH config here: Xray cannot look it up the way mihomo does.</string>
     <string name="validation_xray_xhttp_mux">Most Xray servers refuse TCP sent through Multiplex over XHTTP, which pools connections itself.</string>
     <string name="xray_allow_insecure_sum">Skip the certificate check; a pinned certificate or name still applies.</string>
+    <string name="root_settings">Root</string>
+    <string name="root_hide_interface">Hide interface</string>
+    <string name="root_interface_name">Interface name</string>
+    <string name="root_port_lock">Hide local ports</string>
+    <string name="root_dns_all_apps">DNS for all apps</string>
+    <string name="root_other_users">Apps in other users</string>
+    <string name="root_tether">Tethered devices</string>
+    <string name="root_hotspot_only">Hotspot only</string>
+    <string name="root_tether_offload">Disable tethering hardware acceleration</string>
+    <string name="root_tether_offload_summary">Applies after the hotspot restarts</string>
+    <string name="root_status_granted">Root access granted</string>
+    <string name="root_no_access">No root access</string>
+    <string name="root_service_died">Root service stopped</string>
+    <string name="root_vpn_active">Another VPN is active</string>
+    <string name="root_vpn_redirect">Use in VPN mode</string>
+    <string name="root_tproxy">No interface (TPROXY)</string>
+    <string name="root_hide_vpn_service">Hide VPN service</string>
+    <string name="root_battery_exemptions">Battery exemptions</string>
+    <string name="root_battery_exempt">Exempt</string>
+    <string name="root_battery_optimized">Battery optimized</string>
+    <string name="root_battery_restricted">Background restricted</string>
+    <string name="root_battery_standby">Standby bucket: %1$s</string>
+    <!-- Root: start errors -->
+    <string name="root_tproxy_unavailable">TPROXY unavailable on this kernel</string>
 </resources>

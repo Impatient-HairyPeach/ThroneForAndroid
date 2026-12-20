@@ -1,14 +1,10 @@
-> **⚠️ 自用分支说明 / Personal Fork Notice**
->
-> 本仓库为个人自用 Fork（基于上游 [throneproj/ThroneForAndroid](https://github.com/throneproj/ThroneForAndroid) `main` 分支），仅用于个人日常使用与云端构建，不对外提供技术支持。
+
+> **个人自用 Fork**
 >
 > **相比上游新增改动（与桌面端自用分支保持同步）：**
 > 1. **允许路由规则出站直接选择 `Auto` / `Balancer`（`autoselector`）**：
->    - 解除路由编辑器列表、路由校验及 `throne://route/...` 导入器对 `autoselector` 的限制；
->    - 配置生成器支持多个 `auto-selector` 独立成员前缀（避免 tag 冲突）并自动联动内置 Xray。
 > 2. **Auto Selector 新增 `最稳定 (Least Load)` 稳态策略**：
->    - 自动启用真实连接被动评分（`passive` + 60 分钟站点记忆）、至少 `500ms` 切换容差、单节点粘性（禁用轮换防 IP 跳动）以及切换不中断现有连接（`interrupt_exist_connections: false`）。
->
+
 > **下载 / Download：**
 > - **Releases 下载**：[GitHub Releases](https://github.com/Impatient-HairyPeach/ThroneForAndroid/releases)
 > - **最新云端构建产物（Artifacts）**：[GitHub Actions · Preview APK](https://github.com/Impatient-HairyPeach/ThroneForAndroid/actions/workflows/preview.yml)

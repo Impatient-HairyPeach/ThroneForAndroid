@@ -327,6 +327,9 @@
             android:name="io.nekohasekai.sagernet.ui.profile.MasqueSettingsActivity"
             android:configChanges="uiMode" />
         <activity
+            android:name="io.nekohasekai.sagernet.ui.profile.MasqueClientSettingsActivity"
+            android:configChanges="uiMode" />
+        <activity
             android:name="io.nekohasekai.sagernet.ui.profile.OpenVpnSettingsActivity"
             android:configChanges="uiMode" />
         <activity
@@ -483,6 +486,19 @@
                 <action android:name="android.net.VpnService" />
             </intent-filter>
         </service>
+
+        <service
+            android:name="io.nekohasekai.sagernet.bg.RootTunService"
+            android:exported="false"
+            android:foregroundServiceType="systemExempted"
+            android:process=":bg"
+            tools:ignore="ForegroundServicePermission" />
+
+        <!-- The root helper's calls for the other processes: only :bg binds the libsu root service. -->
+        <service
+            android:name="io.nekohasekai.sagernet.bg.root.RootBridgeService"
+            android:exported="false"
+            android:process=":bg" />
 
         <service
             android:name="io.nekohasekai.sagernet.bg.CoreService"

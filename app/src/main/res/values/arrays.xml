@@ -86,6 +86,7 @@
     <string-array name="service_modes">
         <item>@string/service_mode_vpn</item>
         <item>@string/service_mode_proxy</item>
+        <item>@string/service_mode_root</item>
         <!--
                 <item>@string/service_mode_transproxy</item>
         -->
@@ -93,6 +94,7 @@
     <string-array name="service_mode_values">
         <item>vpn</item>
         <item>proxy</item>
+        <item>root</item>
         <!--
                 <item>transproxy</item>
         -->
@@ -549,6 +551,38 @@
         <item>2</item>
         <item>3</item>
     </string-array>
+    <string-array name="masque_client_version_entry" translatable="false">
+        <item>@string/sub_version_auto</item>
+        <item>HTTP/3</item>
+        <item>HTTP/2</item>
+        <item>HTTP/1.1</item>
+    </string-array>
+    <string-array name="masque_client_version_value" translatable="false">
+        <item>0</item>
+        <item>3</item>
+        <item>2</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="masque_client_connect_mode_entry" translatable="false">
+        <item>@string/masque_client_connect_extended</item>
+        <item>@string/masque_client_connect_plain</item>
+    </string-array>
+    <string-array name="masque_client_connect_mode_value" translatable="false">
+        <item></item>
+        <item>plain</item>
+    </string-array>
+    <string-array name="http_version_entry" translatable="false">
+        <item>@string/sub_version_auto</item>
+        <item>HTTP/1.1</item>
+        <item>HTTP/2</item>
+        <item>HTTP/3</item>
+    </string-array>
+    <string-array name="http_version_value" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
     <string-array name="openvpn_network_entry">
         <item>@string/tri_state_default</item>
         <item>UDP</item>
@@ -784,6 +818,8 @@
         <item>quic</item>
         <item>stun</item>
         <item>dns</item>
+        <item>wireguard</item>
+        <item>tailscale-disco</item>
         <item>bittorrent</item>
         <item>dtls</item>
         <item>ssh</item>
@@ -797,6 +833,8 @@
         <item>quic</item>
         <item>stun</item>
         <item>dns</item>
+        <item>wireguard</item>
+        <item>tailscale-disco</item>
         <item>bittorrent</item>
         <item>dtls</item>
         <item>ssh</item>
