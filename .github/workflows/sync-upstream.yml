@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   sync:
@@ -26,7 +27,31 @@ jobs:
           git fetch upstream main
           if git merge-base --is-ancestor upstream/main HEAD; then
             echo "Already up to date with throneproj/ThroneForAndroid@main."
+          else
+            git merge --no-edit upstream/main
+            git push origin HEAD:main
+          fi
+
+      - name: Trigger release build if upstream published a new release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          UPSTREAM_TAG=$(gh api repos/throneproj/ThroneForAndroid/releases/latest --jq '.tag_name' 2>/dev/null || true)
+          if [ -z "$UPSTREAM_TAG" ]; then
+            echo "No upstream latest release found."
             exit 0
           fi
-          git merge --no-edit upstream/main
-          git push origin HEAD:main
+          echo "Upstream latest release: $UPSTREAM_TAG"
+          VERSION_NAME=$(sed -n 's/^VERSION_NAME=//p' nb4a.properties | tr -d '\r[:space:]')
+          LOCAL_TAG="v$VERSION_NAME"
+          if gh release view "$LOCAL_TAG" -R "${{ github.repository }}" >/dev/null 2>&1; then
+            echo "Release $LOCAL_TAG already exists in ${{ github.repository }}."
+            exit 0
+          fi
+          if [ "$UPSTREAM_TAG" != "$LOCAL_TAG" ]; then
+            echo "Upstream latest release is $UPSTREAM_TAG while local nb4a.properties is $LOCAL_TAG; skipping until synced."
+            exit 0
+          fi
+          echo "Triggering release.yml to publish $LOCAL_TAG..."
+          gh workflow run release.yml -R "${{ github.repository }}" --ref main -f publish=true
