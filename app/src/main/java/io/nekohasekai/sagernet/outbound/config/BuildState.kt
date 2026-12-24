@@ -12,6 +12,7 @@ import io.nekohasekai.sagernet.outbound.types.Ikev2
 import io.nekohasekai.sagernet.outbound.types.MasterDns
 import io.nekohasekai.sagernet.outbound.types.OpenConnect
 import io.nekohasekai.sagernet.outbound.types.OpenVpn
+import io.nekohasekai.sagernet.outbound.types.Sstp
 import io.nekohasekai.sagernet.outbound.types.TUNNEL_DNS_NONE
 import io.nekohasekai.sagernet.outbound.types.TUNNEL_DNS_STRICT
 import java.util.TreeMap
@@ -96,6 +97,11 @@ internal class DomainSelectors {
         domains.isNotEmpty() || suffixes.isNotEmpty() || keywords.isNotEmpty() || regexes.isNotEmpty()
 }
 
+/** DNSDeps::Sites: what [direct] or the remote DNS answers, only on the networks [conditions] name if there are any. */
+internal class DnsSites(val direct: Boolean, val conditions: JsonObject) {
+    val selectors = DomainSelectors()
+}
+
 /**
  * RouteOutboundGroup (generate.cpp): a route outbound's hops wrapped in the landing / front proxy of [group], the
  * route outbound's own group, which a deleted hop then names. [ownXrayInstance]: the outbound is a custom Xray full
@@ -115,13 +121,11 @@ internal class RouteOutboundGroup(
  * auxiliary endpoints and no address sets. Test builds leave it empty.
  */
 internal class Prerequisites {
-    var needDirectDnsRules = false
-    val directDns = DomainSelectors()
-    var needProxyDnsRules = false
-    val proxyDns = DomainSelectors()
+    /** The sites of the route rules in rule order, neighbours with the same server and network conditions merged. */
+    val dnsSites = ArrayList<DnsSites>()
 
-    /** The direct / proxy rules that depend on the network, in rule order: (DNS server tag, network conditions, sites). */
-    val conditionalDns = ArrayList<Triple<String, JsonObject, DomainSelectors>>()
+    /** What "auto" makes of the final DNS server ([RouteProfile.proxiesOnlyListedSites]). */
+    var dnsAutoDirect = false
 
     /** The `ip:` values of the route -> direct rules; they bypass the tun only with enable_tun_routing. */
     val directIpCidrs = ArrayList<String>()
@@ -176,8 +180,8 @@ internal class BuildState(val forTest: Boolean, val ports: PortLease) {
     val echResolvers = TreeMap<String, String>()
 
     /**
-     * VPN endpoint hop tag -> "openvpn" | "openconnect" | "ikev2", which is also its DNS server type, while its tunnel
-     * DNS is on; key-sorted like the desktop's QMap.
+     * VPN endpoint hop tag -> "openvpn" | "openconnect" | "ikev2" | "sstp", which is also its DNS server type, while its
+     * tunnel DNS is on; key-sorted like the desktop's QMap.
      */
     val vpnEndpointTags = TreeMap<String, String>()
 
@@ -224,6 +228,7 @@ internal class BuildState(val forTest: Boolean, val ports: PortLease) {
             is OpenVpn -> hop.tunnel_dns to hop.only_advertised_routes
             is OpenConnect -> hop.tunnel_dns to hop.only_advertised_routes
             is Ikev2 -> hop.tunnel_dns to hop.only_advertised_routes
+            is Sstp -> hop.tunnel_dns to hop.only_advertised_routes
             else -> return
         }
         if (tunnelDns != TUNNEL_DNS_NONE) vpnEndpointTags[tag] = hop.type
