@@ -14,21 +14,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout fork
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - name: Sync with upstream main
+      - name: Sync with upstream dev
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add upstream https://github.com/throneproj/ThroneForAndroid.git
-          git fetch upstream main
-          if git merge-base --is-ancestor upstream/main HEAD; then
-            echo "Already up to date with throneproj/ThroneForAndroid@main."
+          git fetch upstream dev
+          if git merge-base --is-ancestor upstream/dev HEAD; then
+            echo "Already up to date with throneproj/ThroneForAndroid@dev."
           else
-            git merge --no-edit upstream/main
+            git merge --no-edit upstream/dev
             git push origin HEAD:main
           fi
 
