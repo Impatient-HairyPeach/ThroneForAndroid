@@ -305,6 +305,8 @@
     <string name="xhttp_host">XHTTP 主机</string>
     <string name="xhttp_path">XHTTP 路径</string>
     <string name="xhttp_mode">XHTTP 模式</string>
+    <string name="xhttp_extra">额外（Extra）</string>
+    <string name="xhttp_extra_hint">未设定额外设置。可用键：</string>
     <string name="xhttp_settings">XHTTP 设置</string>
     <string name="vless_encryption">加密方式</string>
     <string name="vless_encryption_hint">mlkem768x25519plus.native.0rtt.KEY1.KEY2...</string>
@@ -322,6 +324,17 @@
     <string name="snell_mode">模式</string>
     <string name="snell_reuse">复用</string>
     <string name="snell_reuse_summary">仅适用于 v4-v6</string>
+
+    <!-- Sudoku Protocol -->
+    <string name="action_sudoku">Sudoku</string>
+    <string name="sudoku_server_public_key">服务器公钥</string>
+    <string name="sudoku_udp_mode">UDP 模式</string>
+    <string name="sudoku_http_mask">HTTP 伪装</string>
+    <string name="sudoku_http_mask_host">HTTP 伪装主机</string>
+    <string name="sudoku_connections">连接数</string>
+    <string name="sudoku_padding_rate">填充率</string>
+    <string name="sudoku_padding_rate_hint">0 到 1；建议不超过 0.2。</string>
+    <string name="sudoku_table_type">表类型</string>
     <string name="wireguard_persistent_keepalive">持久保活间隔</string>
     <string name="speed_test_settings">速度测试</string>
     <string name="speed_test_mode">速度测试模式</string>
@@ -544,7 +557,7 @@
     <string name="autosel_skip_extra_core">额外核心配置</string>
     <string name="autosel_skip_full_config">完整配置型配置</string>
     <string name="autosel_skip_malformed">配置无法解析</string>
-    <string name="autosel_skip_management">OpenVPN、OpenConnect、IKEv2 或 SSTP 配置</string>
+    <string name="autosel_skip_management">OpenVPN、OpenConnect、IKEv2、SSTP 或 NetBird 配置</string>
     <string name="autosel_skip_meta">链式或自动选择</string>
     <string name="autosel_skip_missing">配置缺失</string>
     <string name="autosel_skip_name">被名称过滤排除</string>
@@ -906,6 +919,8 @@
     <string name="log_saved">日志已保存</string>
     <string name="log_share">分享日志</string>
     <string name="masque_disable_version_fallback">禁用版本回退</string>
+    <string name="handshake_via">握手经由</string>
+    <string name="handshake_via_http3_only">仅适用于 HTTP/3。</string>
     <string name="masque_client_http2_connect_mode">HTTP/2 CONNECT 模式</string>
     <string name="masque_client_connect_extended">扩展</string>
     <string name="masque_client_connect_plain">普通</string>
@@ -974,6 +989,33 @@
     <string name="sstp_auth_methods">登录方式</string>
     <string name="sstp_auth_methods_any">凭据允许的所有方法</string>
     <string name="sstp_inner_tls">内层 TLS</string>
+    <string name="tailscale_control_url">控制服务器 URL</string>
+    <string name="tailscale_auth_key">认证密钥</string>
+    <string name="vpn_browser_sign_in">通过浏览器登录</string>
+    <string name="vpn_hostname">主机名</string>
+    <string name="tailscale_ephemeral">临时设备</string>
+    <string name="vpn_exit_node">出口节点</string>
+    <string name="tailscale_use_exit_node">使用出口节点</string>
+    <string name="tailscale_exit_node_lan">允许局域网访问</string>
+    <string name="tailscale_advertise_exit_node">通告出口节点</string>
+    <string name="tailscale_routes">路由</string>
+    <string name="tailscale_accept_routes">接受路由</string>
+    <string name="tailscale_advertise_routes">通告路由</string>
+    <string name="tailscale_advertise_routes_hint">要通告的子网，每行一个。</string>
+    <string name="tailscale_global_dns">全局 DNS</string>
+    <string name="tailscale_global_dns_sum">使用 Tailscale DNS 作为远程 DNS。</string>
+    <string name="tailscale_relay_servers">中继服务器</string>
+    <string name="tailscale_derp_region">DERP 区域</string>
+    <string name="tailscale_derp_region_hint">要使用的中继区域 ID。留空：最近的区域。</string>
+    <string name="tailscale_derp_servers">DERP 服务器</string>
+    <string name="tailscale_derp_servers_hint">你自己的中继服务器，格式为 host 或 host:port，每行一个。</string>
+    <string name="tailscale_ignore_control_derp">忽略控制服务器的 DERP 服务器</string>
+    <string name="netbird_management_url">管理服务器 URL</string>
+    <string name="netbird_setup_key">设置密钥</string>
+    <string name="netbird_exit_node_hint">网络 ID，或对等节点的名称或地址。留空：使用服务器指定的出口节点。</string>
+    <string name="netbird_pre_shared_key_hint">每个对等节点上都必须相同。</string>
+    <string name="netbird_extra_dns_labels">额外 DNS 标签</string>
+    <string name="netbird_extra_dns_labels_hint">此设备的其他 DNS 名称，每行一个。</string>
     <string name="openconnect_flavor">Flavor</string>
     <string name="openconnect_server_path">服务器路径</string>
     <string name="openvpn_ca_certificate">CA 证书</string>
@@ -1041,6 +1083,7 @@
     <string name="copy_deep_link">复制深度链接</string>
     <string name="deep_link">深度链接</string>
     <string name="export_config">导出配置</string>
+    <string name="export_conf">导出 %s .conf</string>
     <string name="profiles_show_out_ip">出口 IP</string>
     <string name="profiles_show_speed">速度</string>
     <string name="profiles_sort">排序</string>
@@ -1117,6 +1160,9 @@
     <string name="route_import_paste_hint">粘贴 Throne 路由链接、remoteRoute 链接、base64 数据或 JSON 规则数组</string>
     <string name="route_import_paste_title">导入路由配置</string>
     <string name="route_import_prompt">添加此路由配置？\n\n名称：%s</string>
+    <plurals name="route_import_endpoints">
+        <item quantity="other">它的端点将作为 %1$d 个新配置档添加到“%2$s”组中。</item>
+    </plurals>
     <string name="route_import_title">导入路由配置</string>
     <string name="route_import_warnings_title">已导入，但有警告</string>
     <string name="route_imported">已添加路由配置 %s</string>
@@ -1151,6 +1197,21 @@
     <string name="route_profile_last_update">上次更新：%s</string>
     <string name="route_profile_name">名称</string>
     <string name="route_profile_never_updated">尚未更新</string>
+    <string name="route_endpoints">端点</string>
+    <string name="route_endpoints_sum">与这个路由配置档一起启动的 OpenVPN、OpenConnect、IKEv2、SSTP、Tailscale 和 NetBird 配置档。每个都会向列表中添加一条端点规则，可以移动，但不能编辑。</string>
+    <string name="route_endpoint_add">添加端点</string>
+    <string name="route_endpoint_inner_hops">允许路由到内部跳点</string>
+    <string name="route_endpoint_inner_hops_hint">为这个出口后的每个 OpenVPN、OpenConnect、IKEv2、SSTP、Tailscale 或 NetBird 跳点添加规则。</string>
+    <string name="route_endpoint_missing">配置档 #%1$d — 已删除，保存时丢弃</string>
+    <string name="route_endpoint_unusable">出口不是 VPN</string>
+    <plurals name="route_endpoints_dropped">
+        <item quantity="other">%d 个端点配置档已不存在，已从这个路由配置档中移除。</item>
+    </plurals>
+    <string name="route_endpoint_rule_name">%1$s 路由优选</string>
+    <string name="route_endpoint_rule_sum">这个端点所宣告的网络</string>
+    <string name="route_endpoint_rule_inner">“%1$s”的内部跳点</string>
+    <string name="route_endpoint_rule_message">发往这个端点所宣告的网络的流量会进入它的隧道。</string>
+    <string name="route_endpoint_rule_note">这条规则随其端点一起添加和移除。在这里只能移动它，以选择在它之前运行哪些规则。</string>
     <string name="route_profile_quick_switch">路由配置</string>
     <string name="route_profile_remote_source">远程来源</string>
     <string name="route_profile_remote_rules_note">每次更新都会替换来自该 URL 的规则，因此对这些规则的修改只保留到下一次更新。在这里添加的规则会被保留。</string>
@@ -1646,7 +1707,6 @@
     <string name="wireguard_udp_timeout">UDP 超时</string>
     <string name="wireguard_worker_count">工作线程数</string>
     <string name="ws_heartbeat_period">心跳周期</string>
-    <string name="xhttp_download_settings">下载设置（JSON）</string>
     <string name="xdrive_settings">XDRIVE 设置</string>
     <string name="xdrive_tuning">XDRIVE 调优</string>
     <string name="xdrive_service">服务</string>
@@ -1706,19 +1766,6 @@
     <string name="xray_kcp_max_sending_window_hint">等待发送或等待确认的最大数据量；不小于 MTU。</string>
     <string name="xray_xdns_resolvers">解析器</string>
     <string name="xray_xdns_resolvers_hint">每行一个。将替换最终掩码中的解析器；留空则保留它们。</string>
-    <string name="xhttp_no_grpc_header">无 gRPC 头</string>
-    <string name="xhttp_no_sse_header">无 SSE 头</string>
-    <string name="xhttp_padding_bytes">填充字节</string>
-    <string name="xhttp_sc_max_buffered_posts">最大缓冲 POST 数</string>
-    <string name="xhttp_sc_max_each_post_bytes">每次 POST 最大字节数</string>
-    <string name="xhttp_sc_min_posts_interval_ms">POST 最小间隔（毫秒）</string>
-    <string name="xhttp_sc_stream_up_server_secs">Stream-up 服务器秒数</string>
-    <string name="xhttp_xmux_c_max_reuse_times">XMUX 最大复用次数</string>
-    <string name="xhttp_xmux_h_keep_alive_period">XMUX 保活周期</string>
-    <string name="xhttp_xmux_h_max_request_times">XMUX 最大请求次数</string>
-    <string name="xhttp_xmux_h_max_reusable_secs">XMUX 最大可复用秒数</string>
-    <string name="xhttp_xmux_max_concurrency">XMUX 最大并发数</string>
-    <string name="xhttp_xmux_max_connections">XMUX 最大连接数</string>
     <string name="log_level">日志级别</string>
     <string name="xray_finalmask">Finalmask</string>
     <string name="xray_log_level">Xray 日志级别</string>
@@ -1786,11 +1833,11 @@
     <plurals name="profiles_selected">
         <item quantity="other">已选择 %d 项</item>
     </plurals>
-    <plurals name="route_endpoints_notice">
-        <item quantity="other">有 %d 个桌面端点配置（OpenVPN / OpenConnect / IKEv2 / SSTP）随此路由配置保留，但不会在 Android 上运行。</item>
-    </plurals>
     <plurals name="route_export_dropped">
         <item quantity="other">有 %d 条规则因其服务器配置已不存在而被省略。</item>
+    </plurals>
+    <plurals name="route_export_endpoints_dropped">
+        <item quantity="other">已略过 %d 个端点：其配置档已不存在，或无法将其密钥排除在链接之外。</item>
     </plurals>
     <plurals name="route_item_rules">
         <item quantity="other">%d 条规则</item>
@@ -2088,6 +2135,7 @@
     <string name="validation_regex">无效的正则表达式：%1$s。</string>
     <string name="validation_json">不是有效的 JSON：%1$s（第 %2$s 行，第 %3$s 列）。</string>
     <string name="validation_json_object">必须是 JSON 对象。</string>
+    <string name="validation_string">必须是一个字符串。</string>
     <string name="validation_item">第 %1$s 项：%2$s</string>
     <string name="validation_item_echo">第 %1$s 项（\"%2$s\"）：%3$s</string>
     <string name="validation_value_ignored">%1$s 该值已被忽略。</string>
@@ -2330,6 +2378,7 @@
     <string name="validation_naive_extra_headers_format">请将每个请求头写成 Name=\"value\"，例如 X-Username=\"user\" X-Password=\"pass\"。</string>
     <string name="validation_naive_header_name">请求头名称 \"%1$s\"：%2$s</string>
     <string name="validation_naive_header_line">没有名称和冒号的请求头行已被忽略；请将每行写成 Name: value。</string>
+    <string name="validation_naive_protocol">只支持 https 和 quic 协议，因此无法访问这个服务器。</string>
     <string name="validation_trusttunnel_client_random">请使用 1 到 32 字节的十六进制，可后接相同长度的 /mask，例如 a0b0/f0f0。</string>
     <string name="validation_trusttunnel_credentials">TrustTunnel 需要同时设置用户名和密码。</string>
     <string name="validation_trusttunnel_client_random_ech">客户端随机值不能与 ECH 同时使用。</string>
@@ -2369,7 +2418,8 @@
     <string name="validation_wg_no_endpoint">[Peer] 部分没有 Endpoint，例如 vpn.example.com:51820。</string>
     <string name="validation_wg_peers">在 %1$s 个节点中，只使用第一个。</string>
     <string name="validation_wg_address_required">至少需要一个本地地址，例如 10.0.0.2/32。</string>
-    <string name="validation_oc_server_path_query">请移除从 ? 或 # 开始的部分；服务器只接受 /vpn 这样的路径。</string>
+    <string name="validation_oc_server_path_fragment">请移除从 # 开始的部分。</string>
+    <string name="validation_oc_server_path_query">请移除从 ? 开始的部分；只有 AnyConnect 服务器接受它。</string>
     <string name="validation_oc_server_path_percent" formatted="false">% 后面必须是转义序列，例如 %20。</string>
     <string name="validation_oc_mtu_floor">核心会把低于 576 的值提高到 576。</string>
     <string name="validation_oc_fingerprint_colons">指纹的字节之间不要带冒号，或写成 sha1:、sha256: 或 pin-sha256: 形式。</string>
@@ -2434,6 +2484,10 @@
     <string name="validation_sstp_peap_credentials">PEAP 需要用户名和密码或客户端证书。</string>
     <string name="validation_sstp_method_password">除 EAP-TLS 和 PEAP 外的方法需要用户名和密码。</string>
     <string name="validation_sstp_inner_tls">设置客户端证书后，内层 TLS 不再使用 TLS 的证书、固定或不安全设置；请在“内层 TLS”中单独设置。</string>
+    <string name="validation_tailscale_default_route">不要通告默认路由；请改为开启“通告出口节点”。</string>
+    <string name="validation_tailscale_exit_node">将自身通告为出口节点的节点不能再使用其他出口节点；请清除出口节点，或关闭“通告出口节点”。</string>
+    <string name="validation_tailscale_derp_region">DERP 区域属于控制服务器；要使用自己的服务器，请清除该区域。</string>
+    <string name="validation_tailscale_derp_options">这些 DERP 服务器选项不被支持，已被忽略：%1$s。</string>
     <string name="validation_ovpn_interval_min">必须为 0 或至少 1s。</string>
     <string name="validation_ovpn_cipher_colons">请用逗号而不是冒号分隔密码。</string>
     <string name="validation_ovpn_cipher_name">不是 OpenVPN 密码名称。请使用 AES-256-GCM、CHACHA20-POLY1305 或 AES-256-CBC 这样的名称。</string>
@@ -2508,6 +2562,10 @@
     <string name="validation_custom_tor_option_name">已从导入的配置中移除名称无效的 Tor 选项：选项名称只能包含字母、数字和下划线，如 UseBridges。</string>
     <string name="validation_custom_tor_plugin">已从导入的配置中移除 Tor 选项 %1$s：它会让 Tor 在此设备上启动程序。</string>
     <string name="validation_custom_wrapper_path">已从导入的配置中移除 %1$s 包装器路径；只有信任该程序时才重新添加。</string>
+    <string name="validation_custom_tailscale_ssh">已从导入的配置中移除 Tailscale SSH 服务器：它会让该 tailnet 中的设备在此设备上打开 shell。</string>
+    <string name="validation_custom_tailscale_taildrop">已从导入的配置中移除 Taildrop 文件夹：该 tailnet 中的设备可以向其中放置文件。收到的文件现在会保存到默认文件夹。</string>
+    <string name="validation_custom_tailscale_state">已从导入的配置中移除 Tailscale 状态文件夹：它可能会复用另一个配置的 Tailscale 设备。现在改用默认状态文件夹。</string>
+    <string name="validation_custom_netbird_state">已从导入的配置中移除 NetBird 状态文件夹：它可能会复用另一个配置的 NetBird 设备。现在改用默认状态文件夹。</string>
     <string name="validation_custom_opens_port">已从导入的配置中移除：它会在此设备上开放一个其他设备可访问的端口。</string>
     <string name="validation_custom_writes_file">已从导入的配置中移除：它会在此设备上按发送者选定的路径写入文件。</string>
     <string name="validation_custom_xray_reverse">已从导入的配置中移除反向代理：它会让服务器访问此设备及其网络。</string>
@@ -2622,6 +2680,9 @@
     <string name="validation_route_matches_all">此规则没有任何匹配条件，因此会匹配所有流量。</string>
     <string name="validation_route_catch_all">此规则没有条件，会匹配所有流量。请添加条件，或关闭此规则。</string>
     <string name="validation_route_issue">%1$s：%2$s</string>
+    <string name="validation_route_endpoint_refused">共享端点 %1$s 未被导入：%2$s</string>
+    <string name="validation_route_endpoint_warning">共享端点 %1$s 导入时带警告：%2$s</string>
+    <string name="validation_route_endpoint_secrets">%1$s 共享的端点不含密钥和密码。</string>
     <string name="validation_route_issue_value">%1$s（\"%2$s\"）：%3$s</string>
     <string name="validation_route_rule_warning">规则 \"%1$s\"：%2$s</string>
     <string name="validation_route_rule_dropped">规则 \"%1$s\" 已被丢弃：%2$s</string>
@@ -2851,6 +2912,7 @@
     <string name="route_tester_dns_hijack">DNS 劫持(Throne)</string>
     <string name="route_tester_dns_in_guard">DNS 入站防护(Throne)</string>
     <string name="route_tester_excluded_apps">被排除的应用(Throne)</string>
+    <string name="route_tester_endpoint_gate">端点：%1$s</string>
     <string name="route_tester_tunnel_gate">隧道网关(Throne)</string>
     <string name="route_tester_block_final">阻止其余流量(Throne)</string>
     <string name="route_tester_action_route_to">路由到 %1$s</string>
@@ -2902,6 +2964,10 @@
     <string name="validation_group_front_proxy">分组 \"%1$s\" 不能使用 \"%2$s\" 作为前置代理；请在分组设置中选择其他代理。</string>
     <string name="validation_group_landing_proxy">分组 \"%1$s\" 不能使用 \"%2$s\" 作为落地代理；请在分组设置中选择其他代理。</string>
     <string name="validation_group_proxy_missing">分组 \"%1$s\" 的前置或落地代理已不存在。</string>
+    <string name="validation_handshake_missing">承载“%1$s”握手的配置档已被删除，请选择其他配置档。</string>
+    <string name="validation_handshake_loop">“%1$s”本身就经过“%2$s”，因此无法承载其握手。</string>
+    <string name="validation_handshake_no_udp">“%1$s”不支持 UDP，因此无法承载“%2$s”的握手。</string>
+    <string name="validation_handshake_unusable">“%1$s”无法承载“%2$s”的握手，请选择其他配置档。</string>
     <string name="validation_group_path">\"%1$s\" 无法与其分组 \"%2$s\" 的前置或落地代理一起使用：%3$s</string>
     <string name="validation_group_behind_front">\"%1$s\" 只能直接拨号，因此无法在其分组 \"%2$s\" 的前置代理之后运行。</string>
     <string name="validation_route_outbound_group_proxy">路由规则不能使用 \"%1$s\"：其分组 \"%2$s\" 的前置或落地代理缺失、是链、是自动选择或完整配置。</string>
@@ -2912,8 +2978,17 @@
     <string name="chain_step_selector">包含自动选择的链无法逐跳测试；请改为测试其成员</string>
     <string name="autosel_status_paused_upstream">自动选择已暂停——无网络连接，或其前方的链跳已断开（保留 %d 个配置）</string>
     <string name="autosel_notice_exhausted_upstream">所有运行中的配置经由其前方的跳均已停止工作——正用下一批候选重建。</string>
-    <string name="validation_route_outbound_selector">自动选择器配置档不能用作路由规则出站。它们本身太重，无法用作辅助出站。</string>
     <string name="validation_route_outbound_chain_selector">路由规则不能使用链 \"%1$s\"：它包含自动选择，因此只能被启动。请选择其他出站。</string>
+    <string name="validation_node_twice">%1$s 在此配置中会运行两次，但一个 Tailscale 或 NetBird 配置只能运行一次。</string>
+    <string name="validation_route_endpoint_missing">路由配置中列出的端点配置（id %1$s）已不存在。</string>
+    <string name="validation_route_endpoint_empty">%1$s 是路由配置的端点，但其内容为空或已损坏。</string>
+    <string name="validation_route_endpoint_hop_missing">%1$s 是路由配置的端点，但它的某一跳已不存在。</string>
+    <string name="validation_route_endpoint_not_vpn">%1$s 是路由配置的端点，因此它的最后一跳必须是 OpenVPN、OpenConnect、IKEv2、SSTP、Tailscale 或 NetBird 配置。</string>
+    <string name="validation_route_endpoint_hop_kind">路由配置端点 %1$s 的某一跳是完整配置、链或自动选择，不能在此使用。</string>
+    <string name="validation_route_endpoint_xray">路由配置端点 %1$s 的各跳不能运行在 Xray 核心上。</string>
+    <string name="validation_route_endpoint_used">%1$s 同时用作路由配置的端点，又被已启动的配置或路由规则使用；请从其中一处移除。</string>
+    <string name="validation_route_endpoint_twice">%1$s 在路由配置的端点中被使用了两次。</string>
+    <string name="test_skip_node">Tailscale 和 NetBird 配置无法测试</string>
     <string name="xray_full_config_tag_clash">自定义 Xray 配置使用了标签 \"%1$s\"，而 Throne 也会为另一个 Xray 配置生成这个标签；请在自定义配置中将其重命名</string>
     <string name="xray_full_config_selector_clash">自定义 Xray 配置的选择器 \"%1$s\" 也会匹配到 \"%2$s\"，而它是 Throne 为另一个 Xray 配置生成的；请在自定义配置中让该选择器更精确</string>
     <string name="grp_filter_countries">国家/地区</string>
@@ -2936,6 +3011,7 @@
     <string name="vpn_auth_notification_title">%1$s：需要登录</string>
     <string name="vpn_auth_notification_text">点按以登录。</string>
     <string name="vpn_auth_refused_title">%1$s：登录被拒绝</string>
+    <string name="vpn_auth_waiting_title">%1$s：等待批准</string>
     <string name="vpn_auth_refused_text">服务器拒绝了登录。</string>
     <string name="vpn_auth_title">需要登录</string>
     <string name="vpn_auth_answer">回答</string>
@@ -2943,10 +3019,15 @@
     <string name="vpn_auth_server_message">VPN 服务器发送了一条消息。</string>
     <string name="vpn_auth_open_url_hint">请在下方地址完成登录。服务器接受后，连接会自动继续。</string>
     <string name="vpn_auth_open_browser">在浏览器中打开</string>
+    <string name="vpn_auth_login_hint">在下方地址登录。服务器接受后，此窗口会自动关闭。</string>
+    <string name="vpn_auth_login_expired">登录代码已过期。</string>
+    <string name="vpn_auth_code">代码：%1$s</string>
+    <string name="vpn_auth_new_code">获取新代码</string>
     <string name="vpn_auth_done">完成</string>
     <string name="vpn_auth_browser_unsupported">此服务器要求在浏览器中进行单点登录 (SSO)，目前尚不支持。请在此取消并使用直接凭据，或在配置中设置身份验证 Cookie。</string>
     <string name="vpn_auth_unsupported">不支持的登录请求：%1$s</string>
     <string name="vpn_auth_refused">登录被拒绝</string>
+    <string name="vpn_auth_waiting">等待批准</string>
     <string name="vpn_auth_failed">连接失败</string>
     <string name="vpn_auth_refused_hint">在配置重新启动之前，该端点将保持断开。重新启动会断开所有已打开的连接。</string>
     <string name="vpn_auth_close">关闭</string>
@@ -3487,6 +3568,12 @@
     <string name="validation_uot_multiplex">开启“基于 TCP 的 UDP”时，sing-box 会忽略多路复用。</string>
     <string name="validation_snell_unsafe_raw">unsafe-raw 不加密流量；路径上的任何人都能读取或篡改它。</string>
     <string name="validation_snell_clash_mode">该模式仅被 Snell v6 使用；请将版本设为 6，或移除该模式。</string>
+    <string name="validation_http3_utls">uTLS 不用于 HTTP/3。</string>
+    <string name="validation_sudoku_padding_rate">必须是 0 到 1 之间的数字，例如 0.1。</string>
+    <string name="validation_sudoku_force_tls">启用 HTTP 伪装时，“全部经由 QUIC”即为 HTTP/3，需要 TLS。</string>
+    <string name="validation_sudoku_v1">仅支持 Sudoku v2；此配置用于 v1。</string>
+    <string name="validation_sudoku_mask_path">不支持 HTTP 伪装地址中的路径，因此已忽略。</string>
+    <string name="validation_sudoku_tls_ignored">TLS 仅与 HTTP 伪装一起使用，因此被忽略。</string>
     <string name="validation_ssh_link_private_key">该私钥既不是 PEM 块，也不是 PEM 块的 base64，因此已被忽略。</string>
     <string name="outbound_network">流量</string>
     <string name="validation_trusttunnel_tls_profile">未知的 TLS 配置文件。</string>
@@ -3549,4 +3636,13 @@
     <string name="lan_network_hotspot">热点</string>
     <string name="lan_network_usb">USB</string>
     <string name="lan_network_bluetooth">蓝牙</string>
+    <string name="autosel_status_rule_blocked">“%1$s”没有可用的配置，因此使用它的路由规则会阻止其流量</string>
+    <string name="autosel_status_idle">“%1$s”处于空闲状态 — 下一个连接到来时恢复检查</string>
+    <string name="autosel_status_searching">“%1$s”正在 %2$d 个配置中寻找可用的配置</string>
+    <string name="autosel_status_rule_on">“%1$s”在使用「%2$s」（可用 %3$d 个）</string>
+    <plurals name="autosel_status_rules">
+        <item quantity="other">路由规则正在使用 %1$d 个自动选择，其中 %2$d 个有可用的配置</item>
+    </plurals>
+    <string name="autosel_stats_for_rules">%1$s（路由规则）</string>
+    <string name="autosel_footer_rule_pool">只有路由规则使用此自动选择，因此它一次只跟踪 %1$d 个配置，全部失败时换到下一批。</string>
 </resources>

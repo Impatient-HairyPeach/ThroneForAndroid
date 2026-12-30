@@ -35,6 +35,7 @@ import io.nekohasekai.sagernet.SagerNet
 import io.nekohasekai.sagernet.database.DataStore
 import io.nekohasekai.sagernet.database.GroupRepo
 import io.nekohasekai.sagernet.database.ProfileManager
+import io.nekohasekai.sagernet.database.ProfileName
 import io.nekohasekai.sagernet.database.ProxyEntity
 import io.nekohasekai.sagernet.database.ProxyGroup
 import io.nekohasekai.sagernet.database.preference.OnPreferenceDataStoreChangeListener
@@ -92,6 +93,8 @@ class ConfigurationFragment : ToolbarFragment(R.layout.layout_group_list),
         private const val ARG_PICKED_GROUP = "picked_group"
         private const val ARG_TITLE = "title"
         private const val ARG_GROUP_PROXY = "group_proxy"
+        private const val ARG_HANDSHAKE_OF = "handshake_of"
+        private const val ARG_ROUTE_ENDPOINTS = "route_endpoints"
         private const val STATE_SORT_DESCENDING = "sort_descending"
 
         /** Below this height (a phone in landscape) the header hides while the list scrolls down. */
@@ -108,9 +111,13 @@ class ConfigurationFragment : ToolbarFragment(R.layout.layout_group_list),
 
         /**
          * The picker: a tap returns the profile to the activity, a [SelectCallback]; [selected] is highlighted.
-         * For a [groupProxy] the profiles that cannot be one are left out.
+         * For a [groupProxy], to carry the handshakes of profile [handshakeOf], or for one more endpoint of a routing profile
+         * besides [routeEndpoints], the profiles that cannot are left out.
          */
-        fun forSelection(selected: ProxyEntity?, @StringRes titleRes: Int, groupProxy: GroupProxy? = null) =
+        fun forSelection(
+            selected: ProxyEntity?, @StringRes titleRes: Int, groupProxy: GroupProxy? = null, handshakeOf: Long? = null,
+            routeEndpoints: LongArray? = null,
+        ) =
             ConfigurationFragment().apply {
                 arguments = bundleOf(
                     ARG_SELECT to true,
@@ -118,12 +125,23 @@ class ConfigurationFragment : ToolbarFragment(R.layout.layout_group_list),
                     ARG_PICKED_GROUP to (selected?.groupId ?: 0L),
                     ARG_TITLE to titleRes,
                     ARG_GROUP_PROXY to groupProxy?.name,
+                    ARG_HANDSHAKE_OF to handshakeOf,
+                    ARG_ROUTE_ENDPOINTS to routeEndpoints,
                 )
             }
     }
 
     val select: Boolean get() = arguments?.getBoolean(ARG_SELECT) == true
-    val groupProxy: GroupProxy? get() = arguments?.getString(ARG_GROUP_PROXY)?.let(GroupProxy::valueOf)
+    private val groupProxy: GroupProxy? get() = arguments?.getString(ARG_GROUP_PROXY)?.let(GroupProxy::valueOf)
+    private val handshakeOf: Long? get() = arguments?.get(ARG_HANDSHAKE_OF) as? Long
+
+    /** Which of some profiles the picker leaves out, null when it offers all; what it returns reads the database. */
+    val pickerFilter: ((List<ProfileName>) -> Set<Long>)?
+        get() {
+            groupProxy?.let { place -> return { ProfileManager.unusableGroupProxies(place, it) } }
+            arguments?.getLongArray(ARG_ROUTE_ENDPOINTS)?.toSet()?.let { listed -> return { ProfileManager.unusableRouteEndpoints(listed, it) } }
+            return handshakeOf?.let { id -> { ProfileManager.unusableHandshakeCarriers(id, it) } }
+        }
     private val pickedId: Long get() = arguments?.getLong(ARG_PICKED_ID) ?: 0L
     private val pickedGroup: Long get() = arguments?.getLong(ARG_PICKED_GROUP) ?: 0L
 
@@ -262,13 +280,15 @@ class ConfigurationFragment : ToolbarFragment(R.layout.layout_group_list),
         pager.adapter = pagerAdapter
         pager.offscreenPageLimit = 2
         applyGroups(GroupRepo.all(), initialGroupId())
-        mediator = TabLayoutMediator(tabLayout, pager, true, animationsEnabled()) { tab, position ->
+        mediator = TabLayoutMediator(tabLayout, pager) { tab, position ->
             pagerAdapter.groups.getOrNull(position)?.let { tab.text = tabLabel(it) }
             tab.view.setOnLongClickListener {
                 if (!select) pagerAdapter.groups.getOrNull(tab.position)?.let { GroupSettingsActivity.start(requireContext(), it.id) }
                 true
             }
         }.also { it.attach() }
+        // after attach: TabLayout calls the listener added last first, so the mediator then finds the pager there already
+        tabLayout.addOnTabSelectedListener(tabJump)
         pager.registerOnPageChangeCallback(pageCallback)
         onPageShown()
 
@@ -609,6 +629,20 @@ class ConfigurationFragment : ToolbarFragment(R.layout.layout_group_list),
             if (view != null && index >= 0) pager.setCurrentItem(index, false)
         }.also { it.show() }
         header?.show()
+    }
+
+    /**
+     * With "Remove animations" a tapped tab's page shows at once. Not during a swipe: a jump there can end without a last
+     * onPageScrolled, which leaves the underline between two tabs.
+     */
+    private val tabJump = object : TabLayout.OnTabSelectedListener {
+        override fun onTabSelected(tab: TabLayout.Tab) {
+            if (pager.scrollState == ViewPager2.SCROLL_STATE_IDLE && !animationsEnabled()) pager.setCurrentItem(tab.position, false)
+        }
+
+        override fun onTabUnselected(tab: TabLayout.Tab) = Unit
+
+        override fun onTabReselected(tab: TabLayout.Tab) = Unit
     }
 
     private val pageCallback = object : ViewPager2.OnPageChangeCallback() {

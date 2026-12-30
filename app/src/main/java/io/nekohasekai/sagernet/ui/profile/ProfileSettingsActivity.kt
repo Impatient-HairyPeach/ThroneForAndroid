@@ -115,6 +115,7 @@ abstract class ProfileSettingsActivity<T : Outbound>(
                 model.outbound = outbound
                 outbound.init()
                 EndpointSourceSection.load(entity, DataStore.editingGroup, outbound)
+                HandshakeRow.load(entity)
                 true
             }
             if (found) showFields() else finish()
@@ -142,6 +143,9 @@ abstract class ProfileSettingsActivity<T : Outbound>(
 
     /** Issue.field (the desktop key) → this screen's preference key, where [ValidationForm.keyFor] cannot tell. */
     protected open fun issueKey(field: String): String? = null
+
+    /** The setting [field] names inside a row that edits a whole JSON object; empty for any other row. */
+    protected open fun issueDetail(field: String): String = ""
 
     /**
      * The editor's own checks (the desktop's bindValidation): text the model no longer sees once parsed, and the
@@ -183,7 +187,7 @@ abstract class ProfileSettingsActivity<T : Outbound>(
         val validation = ValidationForm(fragment)
         // As on the desktop, an error on a field without a row still blocks saving; the JSON editor reaches it.
         if (supportsRawJson) validation.unplacedFix = getString(R.string.edit_as_json)
-        validation.addModelIssues(::modelIssues, ::issueKey)
+        validation.addModelIssues(::modelIssues, ::issueKey, ::issueDetail)
         validation.bindProfileBlocks(ensureEditingOutbound())
         validation.bindValidation()
         validation.start()
@@ -226,8 +230,10 @@ abstract class ProfileSettingsActivity<T : Outbound>(
 
         val editingId = DataStore.editingId
         val endpointJson = EndpointSourceSection.pendingJson()
+        val handshakeVia = HandshakeRow.carrierId
         if (editingId == 0L) {
             val created = ProfileManager.createProfile(DataStore.editingGroup, outbound)
+            SagerDatabase.proxyDao.updateHandshakeVia(created.id, handshakeVia)
             if (endpointJson != null && EndpointSourceSection.store(created.id, endpointJson)) ProfileManager.postUpdate(created.id)
         } else {
             val entity = proxyEntity
@@ -240,9 +246,10 @@ abstract class ProfileSettingsActivity<T : Outbound>(
             }
             // Before updateOutbound, whose listeners then read the new source.
             val endpointChanged = endpointJson != null && EndpointSourceSection.store(entity.id, endpointJson)
+            val handshakeChanged = SagerDatabase.proxyDao.updateHandshakeVia(entity.id, handshakeVia) > 0
             // dialog_edit_profile.cpp:947-951: saving a profile the running config uses asks for a restart.
             val changed = ProfileManager.updateOutbound(entity.putOutbound(outbound))
-            if ((changed || endpointChanged) && ProfileManager.runningUses(entity.id)) needReload()
+            if ((changed || endpointChanged || handshakeChanged) && ProfileManager.runningUses(entity.id)) needReload()
         }
         return true
     }

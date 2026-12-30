@@ -28,6 +28,7 @@ import io.nekohasekai.sagernet.outbound.types.OpenVpn
 import io.nekohasekai.sagernet.outbound.types.Shadowsocks
 import io.nekohasekai.sagernet.outbound.types.Socks
 import io.nekohasekai.sagernet.outbound.types.Sstp
+import io.nekohasekai.sagernet.outbound.types.Sudoku
 import io.nekohasekai.sagernet.outbound.types.jsonIntOr
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -134,7 +135,7 @@ object EndpointSources {
     @JvmStatic
     fun serverlessReason(type: String, outbound: Outbound?): Serverless {
         if (outbound == null) return Serverless.Missing
-        // Before the invalid check: tailscale and extracore load as invalid here yet are serverless on the desktop.
+        // Before the invalid check: extracore loads as invalid here yet is serverless on the desktop.
         if (Protocols.find(type)?.serverless == true) return Serverless.NoServer
         if (outbound.invalid) return Serverless.Missing
         if (outbound.isXrayFullConfig()) return Serverless.NoServer
@@ -256,6 +257,7 @@ object EndpointSources {
             // Without a remote ID the core checks the server certificate against the address it dials; a PSK has no certificate.
             if (clone is Ikev2 && clone.remote_id.isEmpty() && clone.auth != IKEV2_AUTH_PSK) clone.remote_id = original
             if (clone is Shadowsocks) clone.namePluginHost(original, dialed)
+            if (clone is Sudoku && clone.http_mask && clone.http_mask_host.isEmpty()) clone.http_mask_host = clone.defaultHttpMaskHost()
             // sing-sstp and the MASQUE client default the Host to the TLS name, with the dialed port unless that is 443.
             if (port > 0 && port != originalPort && tls != null) {
                 val host = if (originalPort > 0 && originalPort != 443) Hosts.displayAddress(tls.server_name, originalPort) else Hosts.formatForUrl(tls.server_name)

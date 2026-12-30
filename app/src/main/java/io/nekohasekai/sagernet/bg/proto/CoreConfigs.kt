@@ -28,7 +28,7 @@ import io.nekohasekai.sagernet.scan.EndpointSources
 object CoreConfigs {
 
     /** [stored] for one build: a profile whose endpoint source supplies an address is a clone dialing it (generateEndpointApply). */
-    private class DialedProfiles(private val stored: StoredProfiles) : ProfileProvider {
+    internal class DialedProfiles(private val stored: StoredProfiles) : ProfileProvider {
         private val applied = HashMap<Long, Outbound?>()
 
         override fun get(id: Long): Outbound? {
@@ -37,6 +37,8 @@ object CoreConfigs {
         }
 
         override fun groupOf(id: Long): ProfileGroup? = stored.groupOf(id)
+
+        override fun handshakeVia(id: Long): Long = stored.handshakeVia(id)
     }
 
     /** [dns]: the routing profile's own DNS, null for the global one; [settings] must be mapped with the same. */
@@ -52,7 +54,7 @@ object CoreConfigs {
      * is GeneratorSettings.deferRuleSets, for a start the user let go without its rule-sets. A config that will run
      * leases its bridge ports to [ports] (ConfigGenerator.build). [route] is the routing profile of the profile's group
      * (RouteIdFor, generate.cpp:2834), and the DNS is that very profile's. [bundledRuleSets] names the unpacked
-     * bundled sets a config that will run may start from.
+     * bundled sets a config that will run may start from. [ruleTest] is RoutingInput.ruleTest.
      */
     fun buildMain(
         profile: ProxyEntity,
@@ -60,8 +62,9 @@ object CoreConfigs {
         ports: PortLease? = null,
         route: RouteProfile = RouteManager.routeFor(profile.groupId),
         bundledRuleSets: Set<String> = emptySet(),
+        ruleTest: Boolean = false,
     ): GeneratedConfig {
-        val routing = SettingsMapper.routingInput(route)
+        val routing = SettingsMapper.routingInput(route, ruleTest)
         val dns = routing.profile?.activeDns()
         val settings = SettingsMapper.generatorSettings(dns)
             .copy(deferRuleSets = deferRuleSets, bundledRuleSets = bundledRuleSets)
@@ -70,7 +73,7 @@ object CoreConfigs {
             generator(routing, settings, dns, stored).build(profile.id, ports)
         }
         if (!generated.ok) error(generated.error ?: "config generation failed")
-        generated.autoSelector?.run { memberKeys = stored.pathKeys(memberIds) }
+        for (selector in generated.allSelectors) selector.memberKeys = stored.pathKeys(selector.memberIds)
         return generated
     }
 
