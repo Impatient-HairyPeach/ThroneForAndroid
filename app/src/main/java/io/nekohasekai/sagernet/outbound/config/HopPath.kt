@@ -6,6 +6,10 @@ import io.nekohasekai.sagernet.outbound.Outbound
 import io.nekohasekai.sagernet.outbound.Protocols
 import io.nekohasekai.sagernet.outbound.types.AutoSelector
 import io.nekohasekai.sagernet.outbound.types.Custom
+import io.nekohasekai.sagernet.outbound.types.Dnstt
+import io.nekohasekai.sagernet.outbound.types.Masque
+import io.nekohasekai.sagernet.outbound.types.Naive
+import io.nekohasekai.sagernet.outbound.types.WireGuard
 import io.nekohasekai.sagernet.validation.vtr
 
 /** What a build can make of a profile as one hop of a path (HopPath.h). */
@@ -185,15 +189,15 @@ fun ProfileProvider.startPath(profileId: Long): StartPath {
 }
 
 /**
- * vpn_exit_endpoint (mainwindow_view.cpp): the exit of profile [id], maybe the landing proxy of its group, is an OpenVPN,
- * OpenConnect, IKEv2 or SSTP endpoint, whose tunnel can be up while a test through it fails.
+ * vpn_exit_endpoint (mainwindow_view.cpp): the exit of profile [id], maybe the landing proxy of its group, is a VPN
+ * endpoint, whose tunnel can be up while a test through it fails.
  */
 fun ProfileProvider.exitsThroughVpn(id: Long): Boolean =
     startPath(id).hopIds.firstOrNull()?.let(::get)?.let { Protocols.isVpnEndpoint(it.type) } == true
 
 /**
  * Why a routing rule cannot send traffic to profile [id], null when it can (RouteOutboundProblem): a rule's path has no
- * selector and no hop with a config of its own, except an Xray full config that is all of the path.
+ * hop with a config of its own, except an Xray full config that is all of the path, and no selector but profile [id].
  */
 fun ProfileProvider.routeOutboundProblem(id: Long): Refusal? {
     fun refuse(@StringRes text: Int, vararg args: Any) = Refusal(vtr(text, *args), Fault.Profile)
@@ -205,7 +209,7 @@ fun ProfileProvider.routeOutboundProblem(id: Long): Refusal? {
     when {
         kind == HopKind.Unsupported -> return refuse(R.string.validation_hop_unsupported)
         kind == HopKind.SingBoxFullConfig -> return refuse(R.string.validation_route_outbound_unroutable, name)
-        kind == HopKind.AutoSelector -> return null
+        kind == HopKind.AutoSelector -> Unit
         own.isEmpty() -> return refuse(R.string.validation_route_outbound_chain_empty, name)
         HopKind.AutoSelector in own -> return refuse(R.string.validation_route_outbound_chain_selector, name)
         kind == HopKind.Chain && !shared(own) -> return refuse(R.string.validation_route_outbound_chain_hop, name)
@@ -220,5 +224,83 @@ fun ProfileProvider.routeOutboundProblem(id: Long): Refusal? {
             return Refusal(vtr(R.string.validation_route_outbound_group_proxy, name, group.name), Fault.Around)
         }
     }
-    return pathProblem(id, group)
+    return pathProblem(id, if (kind == HopKind.AutoSelector) startPath(id).group else group)
+}
+
+/** CanBeAuxEndpoint (generate_plan.cpp): a routing profile can start profile [id] as an endpoint, a VPN or a chain that ends in one. */
+fun ProfileProvider.canBeRouteEndpoint(id: Long): Boolean =
+    hopsOf(id).firstOrNull()?.let(::get)?.let { Protocols.isVpnEndpoint(it.type) } == true
+
+/** AuxEndpointInnerHops (generate_plan.cpp): the VPN hops of the endpoint chain [id] besides its exit, which rules can name too. */
+fun ProfileProvider.routeEndpointInnerHops(id: Long): List<Long> {
+    if (!canBeRouteEndpoint(id)) return emptyList()
+    return hopsOf(id).drop(1).filter { hop -> get(hop)?.let { Protocols.isVpnEndpoint(it.type) } == true }
+}
+
+/** The core's endpoints that sign in to a network as a device of it. */
+internal val NODE_ENDPOINT_TYPES = setOf("tailscale", "netbird")
+
+/** Whether one of [hopIds], or of what carries their handshakes, signs in as a device, which only a started profile may do. */
+fun ProfileProvider.runsNode(hopIds: List<Long>): Boolean =
+    (hopIds + hopIds.lastOrNull()?.let(::handshakeHops).orEmpty()).mapNotNull(::get).any { hop ->
+        val type = if (hop is Custom && hop.subtype == Custom.CUSTOM_OUTBOUND) hop.configObject().string("type") else hop.type
+        type in NODE_ENDPOINT_TYPES
+    }
+
+/** The profile that carries the handshakes of profile [id] while it is dialed directly, -1 when it sends them itself (HandshakeCarrier). */
+fun ProfileProvider.handshakeCarrier(id: Long): Long {
+    val carrier = handshakeVia(id)
+    if (carrier <= 0) return -1L
+    val outbound = get(id)
+    // HTTP/2 runs over TCP, which cannot move to another path.
+    val movable = outbound is WireGuard || (outbound is Masque && outbound.http_version != 2)
+    return if (movable) carrier else -1L
+}
+
+/** The hops that carry the handshakes of profile [id], and those that carry theirs; null when they lead back to one of them. */
+fun ProfileProvider.handshakeHops(id: Long): List<Long>? {
+    val hops = ArrayList<Long>()
+    val seen = HashSet<Long>()
+    var dialed = id
+    while (true) {
+        seen.add(dialed)
+        val carrier = handshakeCarrier(dialed)
+        if (carrier <= 0 || get(carrier) == null) return hops
+        val path = pathOf(carrier)
+        if (path.any { it in seen }) return null
+        hops += path
+        dialed = path.lastOrNull() ?: return hops
+    }
+}
+
+private fun carriesUdp(outbound: Outbound): Boolean = when (outbound) {
+    is Naive -> outbound.uot
+    is Dnstt -> when (outbound.backend) {
+        "socks" -> outbound.socks_udp_over_tcp
+        "shadowsocks" -> outbound.ss_udp_over_tcp
+        else -> false
+    }
+    else -> outbound.type !in TCP_ONLY_TYPES
+}
+
+/** Types that no profile can have its handshakes carried by, whatever their settings. */
+val NO_HANDSHAKE_CARRIER_TYPES = setOf("direct", "masterdns", "shadowtls", "ssh")
+
+private val TCP_ONLY_TYPES = NO_HANDSHAKE_CARRIER_TYPES - "direct"
+
+/** Why the handshakes of profile [id] cannot be carried, null when they can or need not be (HandshakeProblem). */
+fun ProfileProvider.handshakeProblem(id: Long): String? {
+    val carrierId = handshakeCarrier(id)
+    if (carrierId <= 0) return null
+    val name = get(id)?.displayName().orEmpty()
+    val carrier = get(carrierId) ?: return vtr(R.string.validation_handshake_missing, name)
+    fun refuse(@StringRes text: Int) = vtr(text, carrier.displayName(), name)
+    if (handshakeHops(id) == null) return refuse(R.string.validation_handshake_loop)
+    val kind = HopKind.of(carrier)
+    if (kind == HopKind.Direct || kind == HopKind.AutoSelector || routeOutboundProblem(carrierId) != null) {
+        return refuse(R.string.validation_handshake_unusable)
+    }
+    val path = pathOf(carrierId)
+    if (get(path.first())?.let(::carriesUdp) == false) return refuse(R.string.validation_handshake_no_udp)
+    return handshakeProblem(path.last())
 }

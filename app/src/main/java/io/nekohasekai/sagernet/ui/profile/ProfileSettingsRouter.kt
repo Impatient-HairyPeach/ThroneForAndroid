@@ -23,6 +23,7 @@ fun settingsActivityFor(type: String): Class<out ProfileSettingsActivity<*>> =
         "naive" -> NaiveSettingsActivity::class.java
         "mieru" -> MieruSettingsActivity::class.java
         "snell" -> SnellSettingsActivity::class.java
+        "sudoku" -> SudokuSettingsActivity::class.java
         "wireguard" -> WireGuardSettingsActivity::class.java
         "trusttunnel" -> TrustTunnelSettingsActivity::class.java
         "dnstt" -> DnsttSettingsActivity::class.java
@@ -34,6 +35,8 @@ fun settingsActivityFor(type: String): Class<out ProfileSettingsActivity<*>> =
         "openconnect" -> OpenConnectSettingsActivity::class.java
         "ikev2" -> Ikev2SettingsActivity::class.java
         "sstp" -> SstpSettingsActivity::class.java
+        "tailscale" -> TailscaleSettingsActivity::class.java
+        "netbird" -> NetBirdSettingsActivity::class.java
         "chain" -> ChainSettingsActivity::class.java
         "autoselector" -> AutoSelectorSettingsActivity::class.java
         else -> CustomSettingsActivity::class.java

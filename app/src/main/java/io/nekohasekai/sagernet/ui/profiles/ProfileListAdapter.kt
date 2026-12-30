@@ -307,7 +307,7 @@ internal class ProfileListAdapter(private val fragment: ProfileListFragment) :
                 val window = if (loaded) screenRows() else null
                 val known = if (loaded) window ?: ArrayList(cache.keys) else null
                 val selected = host?.pickedOrSelectedId() ?: 0L
-                val place = host?.groupProxy
+                val filter = host?.pickerFilter
                 val (loadedGroup, names, rows) = withContext(Dispatchers.IO) {
                     var loadedGroup = GroupRepo.get(groupId)
                     var names = SagerDatabase.proxyDao.getNamesByGroup(groupId)
@@ -317,7 +317,7 @@ internal class ProfileListAdapter(private val fragment: ProfileListFragment) :
                         loadedGroup = GroupRepo.get(groupId)
                         names = SagerDatabase.proxyDao.getNamesByGroup(groupId)
                     }
-                    if (place != null) unusable = ProfileManager.unusableGroupProxies(place, names)
+                    if (filter != null) unusable = filter(names)
                     Triple(loadedGroup, names, ProfileManager.getProfiles(known ?: firstRows(loadedGroup, names, selected)))
                 }
                 // a removed group's page goes away with the tabs
@@ -343,6 +343,8 @@ internal class ProfileListAdapter(private val fragment: ProfileListFragment) :
 
     /** The rows on screen and [PREFETCH] on either side, which also covers the view cache's cards. */
     private fun screenRows(): List<Long>? = screen()?.map { ids[it] }
+
+    fun loaded(id: Long): ProxyEntity? = cache[id]
 
     /** The loaded row [id], now the most recently used one. */
     private fun touch(id: Long): ProxyEntity? = cache.remove(id)?.also { cache[id] = it }
