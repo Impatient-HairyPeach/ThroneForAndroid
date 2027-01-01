@@ -97,14 +97,19 @@ object UpdateChecker {
 
     private fun find(context: Context, withNotes: Boolean): Result {
         val client = httpClient()
-        // The feed first: the API allows an IP 60 requests an hour, which a shared exit uses up.
-        val feedRead = try {
-            val feed = fetchFeed()
-            val found = newest(context, client, feed.releases) { if (withNotes) notesOf(it) { feed.changelog } else "" }
-            if (found is Result.Available) return found
-            true
-        } catch (e: Exception) {
-            Logs.w("Update feed: ${e.readableMessage}")
+        // Only upstream publishes updates-android.json; personal forks query GitHub Releases directly.
+        val feedRead = if (REPOSITORY == "throneproj/ThroneForAndroid") {
+            // The feed first: the API allows an IP 60 requests an hour, which a shared exit uses up.
+            try {
+                val feed = fetchFeed()
+                val found = newest(context, client, feed.releases) { if (withNotes) notesOf(it) { feed.changelog } else "" }
+                if (found is Result.Available) return found
+                true
+            } catch (e: Exception) {
+                Logs.w("Update feed: ${e.readableMessage}")
+                false
+            }
+        } else {
             false
         }
         // The site can trail a release by hours, so the API has the last word when it answers.
