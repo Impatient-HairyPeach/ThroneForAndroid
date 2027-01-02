@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One profile. RowDecor draws the selection and the row's number or light around it. -->
+<!-- One profile. RowDecor draws the card behind it. The menu button stands over the end of the first line, which leaves the
+     lines below it the card's whole width. -->
 <io.nekohasekai.sagernet.ui.profiles.ProfileRowLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -9,27 +10,22 @@
     android:background="@drawable/bg_profile_row"
     android:clickable="true"
     android:focusable="true"
-    android:minHeight="44dp"
     android:orientation="horizontal"
     tools:background="?android:colorBackground">
 
-    <FrameLayout
-        android:id="@+id/lead"
-        android:layout_width="@dimen/profile_row_lead"
-        android:layout_height="match_parent">
-
-        <com.google.android.material.checkbox.MaterialCheckBox
-            android:id="@+id/select_check"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:clickable="false"
-            android:focusable="false"
-            android:importantForAccessibility="no"
-            android:minWidth="0dp"
-            android:minHeight="0dp"
-            android:visibility="gone" />
-    </FrameLayout>
+    <com.google.android.material.checkbox.MaterialCheckBox
+        android:id="@+id/select_check"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="6dp"
+        android:clickable="false"
+        android:focusable="false"
+        android:importantForAccessibility="no"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:visibility="gone" />
 
     <LinearLayout
         android:id="@+id/texts"
@@ -38,12 +34,15 @@
         android:layout_gravity="center_vertical"
         android:layout_weight="1"
         android:orientation="vertical"
-        android:paddingTop="9dp"
-        android:paddingBottom="9dp">
+        android:paddingTop="13dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="13dp">
 
         <LinearLayout
+            android:id="@+id/title_line"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="30dp"
             android:baselineAligned="true"
             android:orientation="horizontal">
 
@@ -53,7 +52,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:breakStrategy="simple"
-                android:drawablePadding="5dp"
+                android:drawablePadding="6dp"
                 android:ellipsize="end"
                 android:hyphenationFrequency="none"
                 android:lineBreakStyle="loose"
@@ -88,11 +87,24 @@
                 tools:visibility="visible" />
         </LinearLayout>
 
+        <TextView
+            android:id="@+id/profile_address"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="middle"
+            android:singleLine="true"
+            android:textAlignment="viewStart"
+            android:textAppearance="@style/TextAppearance.SagerNet.RowDetail"
+            android:visibility="gone"
+            tools:text="203.0.113.10:443"
+            tools:visibility="visible" />
+
         <io.nekohasekai.sagernet.ui.profiles.EndsLineLayout
             android:id="@+id/upper_line"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="4dp"
             android:visibility="gone"
             tools:visibility="visible">
 
@@ -100,9 +112,10 @@
                 android:id="@+id/upper_start"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:ellipsize="middle"
                 android:singleLine="true"
                 android:textAppearance="@style/TextAppearance.SagerNet.RowDetail"
-                tools:text="VLESS · 203.0.113.10:443" />
+                tools:text="🇩🇪 203.0.113.10" />
 
             <TextView
                 android:id="@+id/upper_end"
@@ -111,14 +124,14 @@
                 android:ellipsize="end"
                 android:singleLine="true"
                 android:textAppearance="@style/TextAppearance.SagerNet.RowDetail"
-                tools:text="🇩🇪 203.0.113.10" />
+                tools:text="↓312 ↑48.1 Mbps" />
         </io.nekohasekai.sagernet.ui.profiles.EndsLineLayout>
 
         <TextView
             android:id="@+id/profile_services"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
+            android:layout_marginTop="4dp"
             android:textAlignment="viewStart"
             android:textAppearance="@style/TextAppearance.SagerNet.RowDetail"
             android:visibility="gone" />
@@ -127,7 +140,7 @@
             android:id="@+id/profile_error"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="4dp"
             android:ellipsize="end"
             android:maxLines="2"
             android:textAppearance="@style/TextAppearance.SagerNet.RowDetail"
@@ -144,15 +157,16 @@
             android:id="@+id/lower_line"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp">
+            android:layout_marginTop="4dp">
 
             <TextView
                 android:id="@+id/lower_start"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:ellipsize="middle"
                 android:singleLine="true"
                 android:textAppearance="@style/TextAppearance.SagerNet.RowDetail"
-                tools:text="↓312 ↑48.1 Mbps" />
+                tools:text="VLESS" />
 
             <TextView
                 android:id="@+id/lower_end"
@@ -167,9 +181,10 @@
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/more"
-        android:layout_width="44dp"
-        android:layout_height="44dp"
-        android:layout_gravity="center_vertical"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top"
+        android:layout_marginStart="-48dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/profiles_more_options"
         android:focusable="true"

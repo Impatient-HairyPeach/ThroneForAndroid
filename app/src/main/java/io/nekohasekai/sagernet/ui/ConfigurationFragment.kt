@@ -98,6 +98,7 @@ class ConfigurationFragment : ToolbarFragment(R.layout.layout_group_list),
         private const val ARG_TITLE = "title"
         private const val ARG_GROUP_PROXY = "group_proxy"
         private const val ARG_HANDSHAKE_OF = "handshake_of"
+        private const val ARG_HANDSHAKE_MASQUE = "handshake_masque"
         private const val ARG_ROUTE_ENDPOINTS = "route_endpoints"
         private const val STATE_SORT_DESCENDING = "sort_descending"
 
@@ -120,7 +121,7 @@ class ConfigurationFragment : ToolbarFragment(R.layout.layout_group_list),
          */
         fun forSelection(
             selected: ProxyEntity?, @StringRes titleRes: Int, groupProxy: GroupProxy? = null, handshakeOf: Long? = null,
-            routeEndpoints: LongArray? = null,
+            routeEndpoints: LongArray? = null, handshakeMasque: Boolean = false,
         ) =
             ConfigurationFragment().apply {
                 arguments = bundleOf(
@@ -130,6 +131,7 @@ class ConfigurationFragment : ToolbarFragment(R.layout.layout_group_list),
                     ARG_TITLE to titleRes,
                     ARG_GROUP_PROXY to groupProxy?.name,
                     ARG_HANDSHAKE_OF to handshakeOf,
+                    ARG_HANDSHAKE_MASQUE to handshakeMasque,
                     ARG_ROUTE_ENDPOINTS to routeEndpoints,
                 )
             }
@@ -144,7 +146,8 @@ class ConfigurationFragment : ToolbarFragment(R.layout.layout_group_list),
         get() {
             groupProxy?.let { place -> return { ProfileManager.unusableGroupProxies(place, it) } }
             arguments?.getLongArray(ARG_ROUTE_ENDPOINTS)?.toSet()?.let { listed -> return { ProfileManager.unusableRouteEndpoints(listed, it) } }
-            return handshakeOf?.let { id -> { ProfileManager.unusableHandshakeCarriers(id, it) } }
+            val masque = arguments?.getBoolean(ARG_HANDSHAKE_MASQUE) == true
+            return handshakeOf?.let { id -> { ProfileManager.unusableHandshakeCarriers(id, masque, it) } }
         }
     private val pickedId: Long get() = arguments?.getLong(ARG_PICKED_ID) ?: 0L
     private val pickedGroup: Long get() = arguments?.getLong(ARG_PICKED_GROUP) ?: 0L
@@ -375,6 +378,7 @@ class ConfigurationFragment : ToolbarFragment(R.layout.layout_group_list),
                 floatingViews = (activity as? MainActivity)?.binding?.let { listOf(it.connection) }.orEmpty()
                 setProfileState(selectedProxy, if (serviceState.started) currentProfile else 0L)
             }
+            bar?.addOnLayoutChangeListener(barResized)
         }
     }
 
@@ -385,6 +389,7 @@ class ConfigurationFragment : ToolbarFragment(R.layout.layout_group_list),
         testPanel = null
         panelHeight = 0
         bar?.setGlass(null)
+        bar?.removeOnLayoutChangeListener(barResized)
         header = null
         infoCard?.dismissDetails()
         infoCard = null
@@ -894,7 +899,11 @@ class ConfigurationFragment : ToolbarFragment(R.layout.layout_group_list),
     val headerHeight: Int get() = (view as? ProfilesLayout)?.headerHeight ?: 0
 
     /** The room the connection bar takes at the bottom of the lists. */
-    val barHeight: Int get() = bar?.height?.takeIf { it > 0 } ?: dp2px(64)
+    val barHeight: Int get() = bar?.height ?: 0
+
+    private val barResized = View.OnLayoutChangeListener { view, _, top, _, bottom, _, oldTop, _, oldBottom ->
+        if (bottom - top != oldBottom - oldTop) view.post { lists.forEach { it.updateBottomPadding() } }
+    }
 
     private fun showInBar() {
         bar?.showProfile(if (serviceState.started && currentProfile > 0L) currentProfile else selectedProxy)

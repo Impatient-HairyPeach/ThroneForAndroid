@@ -11,13 +11,14 @@ import android.util.AttributeSet
 import android.view.Gravity
 import android.view.View
 import android.view.ViewOutlineProvider
-import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.StringRes
-import androidx.appcompat.widget.TooltipCompat
 import androidx.core.graphics.ColorUtils
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.core.view.isVisible
+import androidx.core.view.marginStart
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
@@ -35,6 +36,7 @@ import io.nekohasekai.sagernet.ktx.Logs
 import io.nekohasekai.sagernet.ktx.dp2px
 import io.nekohasekai.sagernet.ktx.dp2pxf
 import io.nekohasekai.sagernet.ktx.getColorAttr
+import io.nekohasekai.sagernet.ktx.getDimenAttr
 import io.nekohasekai.sagernet.ktx.readableMessage
 import io.nekohasekai.sagernet.ui.test.LatencyColors
 import io.nekohasekai.sagernet.ui.test.TestFormat
@@ -46,10 +48,12 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlin.math.ceil
 
 /**
- * The connection at the bottom of the profiles screen: the server's name, the speeds or the state, the exit's flag and
- * the latency of the running connection (a tap measures it), and the start button.
+ * The connection at the bottom of the profiles screen: the server's name, below it the state, or while connected the
+ * speeds, the exit's flag and the latency, and beside them the start button. MainActivity decides what a tap and a long
+ * press on the [body] do.
  */
 class ConnectionBar @JvmOverloads constructor(
     context: Context,
@@ -69,18 +73,16 @@ class ConnectionBar @JvmOverloads constructor(
     val body: View
     private val name: TextView
     private val status: TextView
-    private val speeds: View
+    private val liveLine: ConnectionLine
     private val down: TextView
     private val up: TextView
     private val lanLine: TextView
-    private val check: View
     private val flag: TextView
-    private val checkIcon: ImageView
     private val checkProgress: View
     private val latency: TextView
 
     private val owner get() = context as? LifecycleOwner
-    private val corner = resources.getDimension(R.dimen.floating_corner_radius)
+    private val corner = context.getDimenAttr(R.attr.cornerBar)
     private val surface = context.getColorAttr(R.attr.floatingBarColor)
     private val toned = context.getColorAttr(R.attr.barTintBlue) != context.getColorAttr(R.attr.onBarColor)
     private val latencyColors by lazy { LatencyColors.text(context, surface) }
@@ -128,16 +130,18 @@ class ConnectionBar @JvmOverloads constructor(
         button = findViewById(R.id.connection_button)
         name = findViewById(R.id.connection_name)
         status = findViewById(R.id.connection_status)
-        speeds = findViewById(R.id.connection_speeds)
+        liveLine = findViewById(R.id.connection_line)
         down = findViewById(R.id.connection_down)
         up = findViewById(R.id.connection_up)
         lanLine = findViewById(R.id.connection_lan)
-        check = findViewById(R.id.connection_check)
         flag = findViewById(R.id.connection_flag)
-        checkIcon = findViewById(R.id.connection_check_icon)
         checkProgress = findViewById(R.id.connection_check_progress)
         latency = findViewById(R.id.connection_latency)
-        check.setOnClickListener { testConnection() }
+        // the widest usual rate, so that a changing number moves neither the other one nor the latency
+        val widest = ceil(down.paint.measureText(rate("↓", 950_000))).toInt()
+        down.minWidth = widest
+        up.minWidth = widest
+        liveLine.usualLatency = latency.marginStart + ceil(latency.paint.measureText("888\u00A0ms")).toInt()
         updateSpeed(0, 0)
     }
 
@@ -260,9 +264,16 @@ class ConnectionBar @JvmOverloads constructor(
             state != BaseService.State.Idle || stateReported -> ExitIp.clear()
         }
         stateReported = true
-        speeds.isVisible = connected
+        liveLine.isVisible = connected
         status.isVisible = !connected
-        check.isVisible = connected
+        body.isLongClickable = connected
+        // What a screen reader says that a tap and a long press do.
+        ViewCompat.replaceAccessibilityAction(
+            body, AccessibilityActionCompat.ACTION_CLICK, if (connected) context.getText(R.string.connection_test) else null, null
+        )
+        ViewCompat.replaceAccessibilityAction(
+            body, AccessibilityActionCompat.ACTION_LONG_CLICK, if (connected) context.getText(R.string.profiles_more_options) else null, null
+        )
         if (!connected) {
             updateSpeed(0, 0)
             status.text = when {
@@ -276,9 +287,10 @@ class ConnectionBar @JvmOverloads constructor(
         owner?.lifecycleScope?.launch { showLan() }
     }
 
+    private fun rate(arrow: String, value: Long) =
+        "$arrow\u2009" + context.getString(R.string.speed, Formatter.formatShortFileSize(context, value))
+
     fun updateSpeed(txRate: Long, rxRate: Long) {
-        fun rate(arrow: String, value: Long) =
-            "$arrow\u2009" + context.getString(R.string.speed, Formatter.formatFileSize(context, value))
         down.text = rate("↓", rxRate)
         up.text = rate("↑", txRate)
     }
@@ -324,7 +336,6 @@ class ConnectionBar @JvmOverloads constructor(
     private fun showTest(testing: Boolean, elapsed: Int?) {
         checkProgress.isVisible = testing
         latency.isVisible = !testing && elapsed != null
-        checkIcon.isVisible = !testing && elapsed == null
         val text = when {
             elapsed == null -> ""
             elapsed > 0 -> "$elapsed\u00A0ms"
@@ -332,12 +343,9 @@ class ConnectionBar @JvmOverloads constructor(
         }
         latency.text = text
         if (elapsed != null && toned) latency.setTextColor(latencyColors.of(elapsed))
-        val label = context.getString(R.string.connection_test)
-        check.contentDescription = listOf(label, flag.contentDescription, text).filterNot { it.isNullOrEmpty() }.joinToString(", ")
-        TooltipCompat.setTooltipText(check, label)
     }
 
-    private fun testConnection() {
+    fun testConnection() {
         if (testJob?.isActive == true) return
         showTest(testing = true, null)
         testJob = owner?.lifecycleScope?.launch {

@@ -38,7 +38,7 @@
     <string name="allow_insecure">اتصال محافظت نشده</string>
     <string name="allow_insecure_sum">اگر بررسی گواهی‌ها غیرفعال باشد، اتصال بدون رمزنگاری خواهد بود.</string>
     <string name="speed_detail">سرعت: ↓%2$s ↑%1$s\nمستقیم: ↓%4$s ↑%3$s</string>
-    <string name="speed">%s/s</string>
+    <string name="speed">\u2066%s/s\u2069</string>
     <string name="connection_test_testing">در حال آزمایش</string>
     <string name="connection_test_error">ناموفق بود: %s</string>
     <string name="remote_dns">DNS ریموت</string>
@@ -425,6 +425,11 @@
     <string name="bar_style_solid">ساده</string>
     <string name="bar_style_coloured">رنگی</string>
     <string name="bar_style_glass">شیشه‌ای</string>
+    <string name="corner_style">گردی گوشه‌ها</string>
+    <string name="corner_style_large">زیاد</string>
+    <string name="corner_style_medium">متوسط</string>
+    <string name="corner_style_small">کم</string>
+    <string name="corner_style_none">بدون گردی</string>
     <string name="anytls_idle_session_check_interval">بازه بررسی نشست بیکار</string>
     <string name="anytls_idle_session_timeout">مهلت نشست بیکار</string>
     <string name="anytls_min_idle_session">حداقل نشست‌های بیکار</string>
